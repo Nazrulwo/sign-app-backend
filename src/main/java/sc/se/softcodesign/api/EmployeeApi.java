@@ -1,0 +1,30 @@
+package sc.se.softcodesign.api;
+
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import sc.se.softcodesign.dto.request.EmployeeDto;
+import sc.se.softcodesign.dto.response.EmployeeResponseDto;
+import sc.se.softcodesign.service.EmployeeService;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/employee")
+@RequiredArgsConstructor
+public class EmployeeApi {
+
+    private final EmployeeService employeeService;
+
+    @PostMapping("/create")
+    public ResponseEntity<EmployeeResponseDto> createEmployee(
+            @RequestBody EmployeeDto employeeDto) {
+        return ResponseEntity.ok(employeeService.createEmployee(employeeDto));
+    }
+
+    @PostMapping("/getallemployee")
+    public ResponseEntity<List<EmployeeResponseDto>> getAllEmployees() {
+        return  ResponseEntity.ok(employeeService.getAllEmployees());
+    }
+}

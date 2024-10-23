@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: softcode-sign-service-deployment
+  labels:
+    app: softcode-sign-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: softcode-sign-service
+  template:
+    metadata:
+      labels:
+        app: softcode-sign-service
+    spec:
+      containers:
+      - name: softcode-sign-service
+        image: acrtrafikweu.azurecr.io/tca-domain-event-audit-log-service:THE_BUILD
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 768Mi
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        env:
+        - name: KEYVAULT_MOUNT_PATH
+          value: "/kvmnt"
+        - name: SPRING_PROFILES_ACTIVE
+          value: THE_ENV
+        - name: APPLICATIONINSIGHTS_CONFIGURATION_FILE
+          value: applicationinsights-config-THE_ENV.json
+        volumeMounts:
+        - name: secrets-store-inline
+          mountPath: /kvmnt
+          readOnly: true
+        livenessProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+        readinessProbe:
+          httpGet:
+            path: /actuator/health/readiness
+            port: 8080
+        startupProbe:
+          httpGet:
+            path: /actuator/health/liveness
+            port: 8080
+          failureThreshold: 18
+      volumes:
+        - name: secrets-store-inline
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: "softcode-sign-kv-secrets"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: softcode-sign-service
+  annotations:
+    service.beta.kubernetes.io/azure-load-balancer-internal: "true"
+spec:
+  type: LoadBalancer
+  selector:
+    app: softcode-sign-service
+  ports:
+  - port: 80
+    targetPort: 8080

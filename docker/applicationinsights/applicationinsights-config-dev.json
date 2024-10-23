@@ -1,0 +1,11 @@
+{
+  "connectionString": "InstrumentationKey=c6b05358-9f8b-453a-9552-aad38baab674",
+  "role": {
+    "name": "tca-domain-event-audit-log-service"
+  },
+  "instrumentation": {
+    "logging": {
+      "level": "INFO"
+    }
+  }
+}
