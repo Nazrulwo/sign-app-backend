@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Data
-@Table(name = "employee")
+@Table(name = "employee", schema = "softcode_sign_schema")
 public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

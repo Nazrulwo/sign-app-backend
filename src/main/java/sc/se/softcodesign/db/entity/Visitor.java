@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Data
-@Table(name = "visitor")
+@Table(name = "visitor", schema = "softcode_sign_schema")
 public class Visitor {
 
     @Id

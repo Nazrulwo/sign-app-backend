@@ -5,7 +5,7 @@ import lombok.Data;
 
 
 @Entity
-@Table(name = "checklists")
+@Table(name = "checklists", schema = "softcode_sign_schema")
 @Data
 public class CheckList {
     @Id
