@@ -21,11 +21,10 @@ public class CheckListService {
         checkList.setActive(checkListDto.isActive());
         checkList.setGroupByName(checkListDto.getGroupByName());
         checkList.setCreatedBy(checkListDto.getCreatedBy());
-        checkList.setCheckListImage(checkListDto.getCheckListImage()); // Directly store the base64 image string
+        checkList.setCheckListImage(checkListDto.getCheckListImage());
 
         CheckList savedCheckList = checkListRepository.save(checkList);
 
-        // Map the saved entity to DTO response
         return mapToResponseDto(savedCheckList);
     }
 
