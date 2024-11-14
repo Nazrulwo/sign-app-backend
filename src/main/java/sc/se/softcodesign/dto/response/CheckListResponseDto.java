@@ -4,7 +4,7 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 import sc.se.softcodesign.dto.request.CheckListDto;
 
-@EqualsAndHashCode(callSuper = false)
+@EqualsAndHashCode(callSuper = true)
 @Data
 public class CheckListResponseDto extends CheckListDto {
     private Long checkListEntryId;

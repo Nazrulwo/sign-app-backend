@@ -13,6 +13,7 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class CheckListService {
+
     private final CheckListRepository checkListRepository;
 
     public CheckListResponseDto createCheckList(CheckListDto checkListDto) {
@@ -21,10 +22,10 @@ public class CheckListService {
         checkList.setActive(checkListDto.isActive());
         checkList.setGroupByName(checkListDto.getGroupByName());
         checkList.setCreatedBy(checkListDto.getCreatedBy());
-        checkList.setCheckListImage(checkListDto.getCheckListImage());
+
+        checkList.setCheckListImageBlob(checkListDto.getCheckListImage());
 
         CheckList savedCheckList = checkListRepository.save(checkList);
-
         return mapToResponseDto(savedCheckList);
     }
 
@@ -39,7 +40,7 @@ public class CheckListService {
         CheckListResponseDto responseDto = new CheckListResponseDto();
         responseDto.setCheckListEntryId(checkList.getCheckListEntryId());
         responseDto.setCheckListDesc(checkList.getCheckListDesc());
-        responseDto.setCheckListImage(checkList.getCheckListImage());
+        responseDto.setCheckListImage(checkList.getCheckListImageBlob());
         responseDto.setActive(checkList.isActive());
         responseDto.setGroupByName(checkList.getGroupByName());
         responseDto.setCreatedBy(checkList.getCreatedBy());

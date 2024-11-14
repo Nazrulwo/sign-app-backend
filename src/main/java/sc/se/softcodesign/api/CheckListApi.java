@@ -9,12 +9,7 @@ import sc.se.softcodesign.dto.response.CheckListResponseDto;
 import sc.se.softcodesign.service.CheckListService;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.StandardCopyOption;
 import java.util.List;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/checklist")
@@ -22,8 +17,6 @@ import java.util.UUID;
 public class CheckListApi {
 
     private final CheckListService checkListService;
-
-    private static final String UPLOAD_DIR = "uploads/";
 
     @PostMapping("/create")
     public ResponseEntity<CheckListResponseDto> createCheckList(
@@ -40,23 +33,11 @@ public class CheckListApi {
             return ResponseEntity.badRequest().body(null);
         }
 
-        String imagePath = null;
+        byte[] imageBytes = null;
 
         if (checkListImage != null && !checkListImage.isEmpty()) {
             try {
-                String filename = UUID.randomUUID() + "_" + checkListImage.getOriginalFilename();
-                Path uploadPath = Paths.get(UPLOAD_DIR);
-
-                if (!Files.exists(uploadPath)) {
-                    Files.createDirectories(uploadPath);
-                }
-
-                Path filePath = uploadPath.resolve(filename);
-
-                Files.copy(checkListImage.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
-
-                imagePath = filePath.toString();
-
+                imageBytes = checkListImage.getBytes();
             } catch (IOException e) {
                 e.printStackTrace();
                 return ResponseEntity.status(500).body(null);
@@ -65,7 +46,7 @@ public class CheckListApi {
 
         CheckListDto checkListDto = new CheckListDto();
         checkListDto.setCheckListDesc(checkListDesc);
-        checkListDto.setCheckListImage(imagePath);
+        checkListDto.setCheckListImage(imageBytes);
         checkListDto.setActive(active);
         checkListDto.setGroupByName(groupByName);
         checkListDto.setCreatedBy((long) createdById);
