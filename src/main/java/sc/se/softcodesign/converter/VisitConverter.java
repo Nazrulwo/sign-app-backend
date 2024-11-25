@@ -23,6 +23,6 @@ public class VisitConverter {
     }
 
     public static List<VisitResponseDto> toDtoList(List<Visit> visits) {
-        return visits.stream().map(VisitConverter::toDto).collect(Collectors.toList());
+        return visits.stream().map(VisitConverter::toDto).toList();
     }
 }

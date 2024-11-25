@@ -1,6 +1,5 @@
 package sc.se.softcodesign.api;
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,7 +8,9 @@ import sc.se.softcodesign.dto.request.VisitDto;
 import sc.se.softcodesign.dto.response.VisitResponseDto;
 import sc.se.softcodesign.service.VisitService;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/visitor")
@@ -19,13 +20,23 @@ public class VisitorApi {
     private final VisitService visitService;
 
     @PostMapping("/create")
-    public ResponseEntity<VisitResponseDto> createVisit(
-            @RequestBody VisitDto visitDto) {
+    public ResponseEntity<VisitResponseDto> createVisit(@RequestBody VisitDto visitDto) {
         return ResponseEntity.ok(visitService.createVisit(visitDto));
     }
 
     @GetMapping("/getallvisits")
     public ResponseEntity<List<VisitResponseDto>> getAllVisit() {
         return ResponseEntity.ok(visitService.getAllVisits());
+    }
+
+    @PatchMapping("/logout")
+    public ResponseEntity<Map<String, Object>> logoutVisitorById(@RequestParam Long visitorId) {
+        visitService.logoutVisitorById(visitorId);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Logout successful and visit end time recorded.");
+        response.put("visitorId", visitorId);
+
+        return ResponseEntity.ok(response);
     }
 }
