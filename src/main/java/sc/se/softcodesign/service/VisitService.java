@@ -94,4 +94,10 @@ public class VisitService {
         visit.setVisitorEndedBy(2L);
         visitRepository.save(visit);
     }
+
+    public List<VisitResponseDto> getallvisitors() {
+        List<Visit> allVisits = visitRepository.findAll();
+        return VisitConverter.toDtoList(allVisits);
+    }
+
 }

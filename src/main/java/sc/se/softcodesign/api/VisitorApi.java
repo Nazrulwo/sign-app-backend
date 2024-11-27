@@ -34,9 +34,14 @@ public class VisitorApi {
         visitService.logoutVisitorById(visitorId);
 
         Map<String, Object> response = new HashMap<>();
-        response.put("message", "Logout successful and visit end time recorded.");
+        response.put("message", "Logout successful.");
         response.put("visitorId", visitorId);
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/getallvisitors")
+    public ResponseEntity<List<VisitResponseDto>> getallvisitors() {
+        return ResponseEntity.ok(visitService.getallvisitors());
     }
 }
