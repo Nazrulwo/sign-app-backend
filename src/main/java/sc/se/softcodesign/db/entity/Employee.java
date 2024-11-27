@@ -29,4 +29,7 @@ public class Employee {
 
     @Column(name = "is_active")
     private boolean isActive;
+
+    @Column(name = "employee_pin", nullable = false, length = 4)
+    private String employeePin;
 }

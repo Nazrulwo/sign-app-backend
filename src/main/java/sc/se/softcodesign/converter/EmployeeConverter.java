@@ -12,7 +12,9 @@ public class EmployeeConverter {
     }
 
     public static EmployeeResponseDto toDto(Employee employee) {
-        return modelMapper.map(employee, EmployeeResponseDto.class);
+        EmployeeResponseDto responseDto = modelMapper.map(employee, EmployeeResponseDto.class);
+        responseDto.setEmployeePin(employee.getEmployeePin());
+        return responseDto;
     }
 
     public static Employee toEntity(EmployeeDto dto) {

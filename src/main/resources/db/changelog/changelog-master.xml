@@ -9,4 +9,5 @@
     <include file="classpath:db/changelog/changes/002-add-foreign-key-constraint.sql"/>
     <include file="classpath:db/changelog/changes/003-change-checklist-image-column-type.sql"/>
     <include file="classpath:db/changelog/changes/004-add-active-column-to-visitor.sql"/>
+    <include file="classpath:db/changelog/changes/005-add-pin-code-column-to-employee.sql"/>
 </databaseChangeLog>
