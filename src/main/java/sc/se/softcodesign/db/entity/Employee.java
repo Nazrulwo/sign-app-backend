@@ -32,4 +32,7 @@ public class Employee {
 
     @Column(name = "employee_pin", nullable = false, length = 4)
     private String employeePin;
+
+    @Column(name = "employee_logout_time")
+    private LocalDateTime employeeLogoutTime;
 }
