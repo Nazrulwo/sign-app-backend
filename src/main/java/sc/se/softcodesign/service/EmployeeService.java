@@ -34,11 +34,7 @@ public class EmployeeService {
 
     public boolean logoutEmployee(String pinCode) {
         Employee employee = employeeRepository.findByEmployeePin(pinCode)
-                .orElse(null);
-
-        if (employee == null) {
-            return false;
-        }
+                .orElseThrow(() -> new IllegalArgumentException("Employee with pin " + pinCode + " not found"));
 
         employee.setActive(false);
         employeeRepository.save(employee);
