@@ -95,7 +95,7 @@ public class VisitService {
         visitRepository.save(visit);
     }
 
-    public List<VisitResponseDto> getallvisitors() {
+    public List<VisitResponseDto> getAllVisitors() {
         List<Visit> allVisits = visitRepository.findAll();
         return VisitConverter.toDtoList(allVisits);
     }
