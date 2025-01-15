@@ -18,7 +18,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-
 @Service
 @RequiredArgsConstructor
 public class VisitService {
@@ -27,23 +26,21 @@ public class VisitService {
     private final VisitRepository visitRepository;
     private final VisitorRepository visitorRepository;
     private final EmployeeRepository employeeRepository;
-    public VisitResponseDto createVisit(VisitDto visitDto){
 
-
+    public VisitResponseDto createVisit(VisitDto visitDto) {
         Employee employee = employeeRepository.findByEmail(visitDto.getVisitorHostEmail())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid employee ID"));
-        VisitResponseDto visitResponseDto = new VisitResponseDto();
 
+        VisitResponseDto visitResponseDto = new VisitResponseDto();
         Visit visit = new Visit();
 
-
-        Optional <VisitorOrganization> visitorOrg = visitorOrganizationRepository
+        Optional<VisitorOrganization> visitorOrg = visitorOrganizationRepository
                 .findByOrganizationNameContainingIgnoreCase(visitDto.getVisitorOrganizationName());
 
         VisitorOrganization visitorOrganization;
         if (visitorOrg.isPresent()) {
             visitorOrganization = visitorOrg.get();
-        }else {
+        } else {
             visitorOrganization = new VisitorOrganization();
             visitorOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
             visitorOrganization.setCreatedBy(1L);
@@ -51,21 +48,19 @@ public class VisitService {
         }
         visit.setVisitorOrganization(visitorOrganization);
 
-        Optional <Visitor> visitor = visitorRepository.findByVisitorEmail(visitDto.getVisitorEmail());
-
+        Optional<Visitor> visitor = visitorRepository.findByVisitorEmail(visitDto.getVisitorEmail());
         Visitor newVisitor;
-        if(visitor.isPresent()){
+        if (visitor.isPresent()) {
             newVisitor = visitor.get();
-        }else{
+        } else {
             newVisitor = new Visitor();
             newVisitor.setVisitorEmail(visitDto.getVisitorEmail());
             newVisitor.setVisitorPhone(visitDto.getVisitorPhoneNumber());
             newVisitor.setVisitorName(visitDto.getVisitorName());
             newVisitor.setVisitorOrganization(visitorOrganization);
             newVisitor.setCreatedBy(1L);
-            visitorRepository.save(newVisitor);
+            newVisitor = visitorRepository.save(newVisitor);
         }
-
 
         visit.setVisitor(newVisitor);
         visit.setCreatedBy(2L);
@@ -83,7 +78,26 @@ public class VisitService {
     }
 
     public List<VisitResponseDto> getAllVisits() {
+        List<Visit> allActiveVisits = visitRepository.findAllByVisitEndTimeIsNull();
+        return VisitConverter.toDtoList(allActiveVisits);
+    }
+
+    public void logoutVisitorById(Long visitorId) {
+        Visit visit = visitRepository.findById(visitorId)
+                .orElseThrow(() -> new IllegalArgumentException("No active visit found for the provided ID."));
+
+        if (visit.getVisitEndTime() != null) {
+            throw new IllegalStateException("Visitor has already been logged out.");
+        }
+
+        visit.setVisitEndTime(LocalDateTime.now());
+        visit.setVisitorEndedBy(2L);
+        visitRepository.save(visit);
+    }
+
+    public List<VisitResponseDto> getAllVisitors() {
         List<Visit> allVisits = visitRepository.findAll();
         return VisitConverter.toDtoList(allVisits);
     }
+
 }

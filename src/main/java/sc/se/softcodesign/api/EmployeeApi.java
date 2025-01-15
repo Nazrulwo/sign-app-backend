@@ -27,4 +27,14 @@ public class EmployeeApi {
     public ResponseEntity<List<EmployeeResponseDto>> getAllEmployees() {
         return  ResponseEntity.ok(employeeService.getAllEmployees());
     }
+
+    @PostMapping("/logout")
+    public ResponseEntity<String> employeeLogout(@RequestParam String pinCode) {
+        boolean success = employeeService.logoutEmployee(pinCode);
+        if (success) {
+            return ResponseEntity.ok("Employee logged out successfully.");
+        } else {
+            return ResponseEntity.status(400).body("Invalid pin code.");
+        }
+    }
 }

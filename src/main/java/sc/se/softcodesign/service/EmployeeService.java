@@ -9,6 +9,7 @@ import sc.se.softcodesign.dto.request.EmployeeDto;
 import sc.se.softcodesign.dto.response.EmployeeResponseDto;
 
 import java.util.List;
+import java.util.Random;
 
 @Service
 @RequiredArgsConstructor
@@ -16,7 +17,13 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
 
     public EmployeeResponseDto createEmployee(EmployeeDto employeeDto) {
-        Employee savedEmployee = employeeRepository.save(EmployeeConverter.toEntity(employeeDto));
+        Employee employee = EmployeeConverter.toEntity(employeeDto);
+
+        String employeePin = String.format("%04d", new Random().nextInt(10000));
+        employee.setEmployeePin(employeePin);
+
+        Employee savedEmployee = employeeRepository.save(employee);
+
         return EmployeeConverter.toDto(savedEmployee);
     }
 
@@ -25,4 +32,13 @@ public class EmployeeService {
         return allEmployee.stream().map(EmployeeConverter::toDto).toList();
     }
 
+    public boolean logoutEmployee(String pinCode) {
+        Employee employee = employeeRepository.findByEmployeePin(pinCode)
+                .orElseThrow(() -> new IllegalArgumentException("Employee with pin " + pinCode + " not found"));
+
+        employee.setActive(false);
+        employeeRepository.save(employee);
+
+        return true;
+    }
 }
