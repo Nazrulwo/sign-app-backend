@@ -34,18 +34,16 @@ public class VisitService {
         VisitResponseDto visitResponseDto = new VisitResponseDto();
         Visit visit = new Visit();
 
-        Optional<VisitorOrganization> visitorOrg = visitorOrganizationRepository
-                .findByOrganizationNameContainingIgnoreCase(visitDto.getVisitorOrganizationName());
+        VisitorOrganization visitorOrganization = visitorOrganizationRepository
+                .findByOrganizationNameContainingIgnoreCase(visitDto.getVisitorOrganizationName())
+                .orElseGet(() -> {
+                    VisitorOrganization newOrganization = new VisitorOrganization();
+                    newOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
+                    newOrganization.setCreatedBy(1L);
+                    return visitorOrganizationRepository.save(newOrganization);
+                })
+                ;
 
-        VisitorOrganization visitorOrganization;
-        if (visitorOrg.isPresent()) {
-            visitorOrganization = visitorOrg.get();
-        } else {
-            visitorOrganization = new VisitorOrganization();
-            visitorOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
-            visitorOrganization.setCreatedBy(1L);
-            visitorOrganizationRepository.save(visitorOrganization);
-        }
         visit.setVisitorOrganization(visitorOrganization);
 
         Optional<Visitor> visitor = visitorRepository.findByVisitorEmail(visitDto.getVisitorEmail());
