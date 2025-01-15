@@ -8,6 +8,7 @@ import sc.se.softcodesign.db.repository.EmployeeRepository;
 import sc.se.softcodesign.dto.request.EmployeeDto;
 import sc.se.softcodesign.dto.response.EmployeeResponseDto;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Random;
 
@@ -28,19 +29,19 @@ public class EmployeeService {
     }
 
     public List<EmployeeResponseDto> getAllEmployees() {
-        List<Employee> allEmployee = employeeRepository.findAll();
-        return allEmployee.stream().map(EmployeeConverter::toDto).toList();
+        List<Employee> allEmployees = employeeRepository.findAll();
+        return allEmployees.stream().map(EmployeeConverter::toDto).toList();
     }
 
     public boolean logoutEmployee(String pinCode) {
-        Employee employee = employeeRepository.findByEmployeePin(pinCode)
-                .orElse(null);
+        Employee employee = employeeRepository.findByEmployeePin(pinCode).orElse(null);
 
         if (employee == null) {
             return false;
         }
 
         employee.setActive(false);
+        employee.setEmployeeLogoutTime(LocalDateTime.now());
         employeeRepository.save(employee);
 
         return true;
