@@ -41,7 +41,7 @@ public class VisitorApi {
     }
 
     @GetMapping("/getallvisitors")
-    public ResponseEntity<List<VisitResponseDto>> getallvisitors() {
-        return ResponseEntity.ok(visitService.getallvisitors());
+    public ResponseEntity<List<VisitResponseDto>> getAllVisitors() {
+        return ResponseEntity.ok(visitService.getAllVisitors());
     }
 }
