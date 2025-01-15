@@ -39,29 +39,25 @@ public class VisitService {
                 .orElseGet(() -> {
                     VisitorOrganization newOrganization = new VisitorOrganization();
                     newOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
-                    newOrganization.setCreatedBy(1L);
+                    newOrganization.setCreatedBy(0L);
                     return visitorOrganizationRepository.save(newOrganization);
-                })
-                ;
+                });
 
         visit.setVisitorOrganization(visitorOrganization);
 
-        Optional<Visitor> visitor = visitorRepository.findByVisitorEmail(visitDto.getVisitorEmail());
-        Visitor newVisitor;
-        if (visitor.isPresent()) {
-            newVisitor = visitor.get();
-        } else {
-            newVisitor = new Visitor();
-            newVisitor.setVisitorEmail(visitDto.getVisitorEmail());
-            newVisitor.setVisitorPhone(visitDto.getVisitorPhoneNumber());
-            newVisitor.setVisitorName(visitDto.getVisitorName());
-            newVisitor.setVisitorOrganization(visitorOrganization);
-            newVisitor.setCreatedBy(1L);
-            newVisitor = visitorRepository.save(newVisitor);
-        }
+        Visitor newVisitor = visitorRepository.findByVisitorEmail(visitDto.getVisitorEmail())
+                .orElseGet(() -> {
+                    Visitor visitor = new Visitor();
+                    visitor.setVisitorEmail(visitDto.getVisitorEmail());
+                    visitor.setVisitorPhone(visitDto.getVisitorPhoneNumber());
+                    visitor.setVisitorName(visitDto.getVisitorName());
+                    visitor.setVisitorOrganization(visitorOrganization);
+                    visitor.setCreatedBy(0L);
+                    return visitorRepository.save(visitor);
+                });
 
         visit.setVisitor(newVisitor);
-        visit.setCreatedBy(2L);
+        visit.setCreatedBy(0L);
         visit.setVisitorHost(employee);
         visit.setVisitStartTime(LocalDateTime.now());
         Visit savedVisit = visitRepository.save(visit);
