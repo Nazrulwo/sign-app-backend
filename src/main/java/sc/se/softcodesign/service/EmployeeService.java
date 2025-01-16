@@ -33,6 +33,15 @@ public class EmployeeService {
         return allEmployees.stream().map(EmployeeConverter::toDto).toList();
     }
 
+    public boolean toggleEmployeeStatus(Long employeeId) {
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() -> new IllegalArgumentException("Employee not found with ID: " + employeeId));
+
+        employee.setActive(!employee.isActive());
+        employeeRepository.save(employee);
+        return true;
+    }
+
     public boolean logoutEmployee(String pinCode) {
         Employee employee = employeeRepository.findByEmployeePin(pinCode).orElse(null);
 

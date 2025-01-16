@@ -28,6 +28,16 @@ public class EmployeeApi {
         return  ResponseEntity.ok(employeeService.getAllEmployees());
     }
 
+    @PostMapping("/toggleStatus")
+    public ResponseEntity<String> toggleEmployeeStatus(@RequestParam Long employeeId) {
+        boolean updated = employeeService.toggleEmployeeStatus(employeeId);
+        if (updated) {
+            return ResponseEntity.ok("Employee status updated successfully.");
+        } else {
+            return ResponseEntity.status(400).body("Failed to update employee status.");
+        }
+    }
+
     @PostMapping("/logout")
     public ResponseEntity<String> employeeLogout(@RequestParam String pinCode) {
         boolean success = employeeService.logoutEmployee(pinCode);
