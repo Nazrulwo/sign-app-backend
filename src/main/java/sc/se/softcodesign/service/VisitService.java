@@ -29,7 +29,11 @@ public class VisitService {
 
     public VisitResponseDto createVisit(VisitDto visitDto) {
         Employee employee = employeeRepository.findByEmail(visitDto.getVisitorHostEmail())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid employee ID"));
+                .orElseThrow(() -> new IllegalArgumentException("Invalid employee email"));
+
+        if (!employee.isActive()) {
+            throw new IllegalStateException("The specified employee is inactive and cannot host a visit.");
+        }
 
         VisitResponseDto visitResponseDto = new VisitResponseDto();
         Visit visit = new Visit();

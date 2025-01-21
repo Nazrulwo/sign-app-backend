@@ -49,6 +49,10 @@ public class EmployeeService {
             return false;
         }
 
+        if (!employee.isActive()) {
+            throw new IllegalStateException("Inactive employees cannot log out.");
+        }
+
         employee.setActive(false);
         employee.setEmployeeLogoutTime(LocalDateTime.now());
         employeeRepository.save(employee);
