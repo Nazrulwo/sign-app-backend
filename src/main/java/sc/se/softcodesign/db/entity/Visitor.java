@@ -24,8 +24,11 @@ public class Visitor {
     @Column(name = "created_by", nullable = false)
     private Long createdBy;
 
-    @Column(name = "visitor_name", nullable = false)
-    private String visitorName;
+    @Column(name = "visitor_first_name", nullable = true)
+    private String visitorFirstName;
+
+    @Column(name = "visitor_last_name", nullable = true)
+    private String visitorLastName;
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "visitor_organization_id", nullable = false)

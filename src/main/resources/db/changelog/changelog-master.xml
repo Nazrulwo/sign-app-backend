@@ -11,4 +11,6 @@
     <include file="classpath:db/changelog/changes/004-add-active-column-to-visitor.sql"/>
     <include file="classpath:db/changelog/changes/005-add-pin-code-column-to-employee.sql"/>
     <include file="classpath:db/changelog/changes/006-add-logout-time-column-to-employee.sql"/>
+    <include file="classpath:db/changelog/changes/007-add-first-and-last-name-column-to-employee.sql"/>
+    <include file="classpath:db/changelog/changes/009-remove-first-and-last-name-columns-to-visitor.sql"/>
 </databaseChangeLog>

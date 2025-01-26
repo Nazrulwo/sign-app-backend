@@ -5,8 +5,11 @@ import lombok.Data;
 
 @Data
 public class VisitDto {
-    @JsonProperty("visitorName")
-    private String visitorName;
+    @JsonProperty("visitorFirstName")
+    private String visitorFirstName;
+
+    @JsonProperty("visitorLastName")
+    private String visitorLastName;
 
     @JsonProperty("visitorOrganizationName")
     private String visitorOrganizationName;

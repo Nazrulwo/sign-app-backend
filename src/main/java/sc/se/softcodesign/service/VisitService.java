@@ -54,7 +54,8 @@ public class VisitService {
                     Visitor visitor = new Visitor();
                     visitor.setVisitorEmail(visitDto.getVisitorEmail());
                     visitor.setVisitorPhone(visitDto.getVisitorPhoneNumber());
-                    visitor.setVisitorName(visitDto.getVisitorName());
+                    visitor.setVisitorFirstName(visitDto.getVisitorFirstName());
+                    visitor.setVisitorLastName(visitDto.getVisitorLastName());
                     visitor.setVisitorOrganization(visitorOrganization);
                     visitor.setCreatedBy(0L);
                     return visitorRepository.save(visitor);
@@ -64,11 +65,13 @@ public class VisitService {
         visit.setCreatedBy(0L);
         visit.setVisitorHost(employee);
         visit.setVisitStartTime(LocalDateTime.now());
+        visit.setVisitEndTime(null);
         Visit savedVisit = visitRepository.save(visit);
 
         visitResponseDto.setId(savedVisit.getVisitId());
         visitResponseDto.setVisitorEmail(savedVisit.getVisitor().getVisitorEmail());
-        visitResponseDto.setVisitorName(savedVisit.getVisitor().getVisitorName());
+        visitResponseDto.setVisitorFirstName(savedVisit.getVisitor().getVisitorFirstName());
+        visitResponseDto.setVisitorLastName(savedVisit.getVisitor().getVisitorLastName());
         visitResponseDto.setVisitorOrganizationName(savedVisit.getVisitorOrganization().getOrganizationName());
         visitResponseDto.setVisitorHostEmail(savedVisit.getVisitorHost().getEmail());
         visitResponseDto.setVisitorPhoneNumber(savedVisit.getVisitor().getVisitorPhone());
