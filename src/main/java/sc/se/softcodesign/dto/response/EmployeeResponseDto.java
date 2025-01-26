@@ -11,5 +11,6 @@ import java.time.LocalDateTime;
 public class EmployeeResponseDto extends EmployeeDto {
     private Long employeeId;
     private String employeePin;
+    private LocalDateTime createdAt;
     private LocalDateTime employeeLogoutTime;
 }
