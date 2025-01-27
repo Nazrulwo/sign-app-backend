@@ -21,8 +21,11 @@ public class Employee {
     @Column(name = "created_by")
     private Long createdBy;
 
-    @Column(name = "employee_name")
-    private String name;
+    @Column(name = "employee_first_name")
+    private String firstName;
+
+    @Column(name = "employee_last_name")
+    private String lastName;
 
     @Column(name = "employee_email")
     private String email;
