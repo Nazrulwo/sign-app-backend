@@ -47,4 +47,15 @@ public class EmployeeApi {
             return ResponseEntity.status(400).body("Invalid pin code.");
         }
     }
+
+    @DeleteMapping("/delete")
+    public ResponseEntity<String> deleteEmployee(@RequestParam Long employeeId) {
+        boolean deleted = employeeService.deleteEmployee(employeeId);
+        if (deleted) {
+            return ResponseEntity.ok("Employee deleted successfully.");
+        } else {
+            return ResponseEntity.status(400).body("Failed to delete employee.");
+        }
+    }
+
 }
