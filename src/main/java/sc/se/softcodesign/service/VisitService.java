@@ -101,4 +101,9 @@ public class VisitService {
         return VisitConverter.toDtoList(allVisits);
     }
 
+    public List<Employee> findEmployeesByName(String name) {
+        return employeeRepository.findTop3ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
+    }
+
+
 }
