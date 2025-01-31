@@ -7,4 +7,5 @@ import java.util.Optional;
 
 public interface VisitorRepository extends JpaRepository<Visitor, Long> {
     Optional<Visitor> findByVisitorEmail(String visitorEmail);
+    Optional<Visitor> findByVisitorFirstNameAndVisitorLastName(String firstName, String lastName);
 }

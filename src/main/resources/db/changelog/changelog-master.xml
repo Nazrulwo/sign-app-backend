@@ -14,4 +14,6 @@
     <include file="classpath:db/changelog/changes/007-add-first-and-last-name-column-to-employee.sql"/>
     <include file="classpath:db/changelog/changes/009-remove-first-and-last-name-columns-to-visitor.sql"/>
     <include file="classpath:db/changelog/changes/010-remove-first-last-and-employee-name-columns-to-employee.sql"/>
+    <include file="classpath:db/changelog/changes/011-alter-visitor-organizaiton-and-email-to-optional.sql"/>
+    <include file="classpath:db/changelog/changes/012-alter-visit-organizaiton-to-optional.sql"/>
 </databaseChangeLog>

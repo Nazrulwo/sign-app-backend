@@ -25,7 +25,7 @@ public class Visit {
     private Visitor visitor;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "visitor_organization_id", nullable = false)
+    @JoinColumn(name = "visitor_organization_id")
     private VisitorOrganization visitorOrganization;
 
     @Column(name = "visit_start_time", nullable = false)
