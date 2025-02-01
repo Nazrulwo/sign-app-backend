@@ -60,4 +60,14 @@ public class CheckListApi {
     public ResponseEntity<List<CheckListResponseDto>> getAllCheckLists() {
         return ResponseEntity.ok(checkListService.getAllCheckLists());
     }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<String> deleteCheckList(@PathVariable Long id) {
+        boolean isDeleted = checkListService.deleteCheckList(id);
+        if (isDeleted) {
+            return ResponseEntity.ok("Checklist item deleted successfully.");
+        } else {
+            return ResponseEntity.status(404).body("Checklist item not found.");
+        }
+    }
 }

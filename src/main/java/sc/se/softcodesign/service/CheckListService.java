@@ -36,6 +36,14 @@ public class CheckListService {
                 .collect(Collectors.toList());
     }
 
+    public boolean deleteCheckList(Long id) {
+        if (checkListRepository.existsById(id)) {
+            checkListRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
     private CheckListResponseDto mapToResponseDto(CheckList checkList) {
         CheckListResponseDto responseDto = new CheckListResponseDto();
         responseDto.setCheckListEntryId(checkList.getCheckListEntryId());
