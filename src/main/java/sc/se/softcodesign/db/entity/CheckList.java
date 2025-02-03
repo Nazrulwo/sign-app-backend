@@ -21,9 +21,4 @@ public class CheckList {
     @Column(nullable = false)
     private boolean active;
 
-    @Column
-    private String groupByName;
-
-    @Column(nullable = false)
-    private Long createdBy;
 }

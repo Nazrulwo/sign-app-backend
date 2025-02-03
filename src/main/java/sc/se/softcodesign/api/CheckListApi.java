@@ -22,16 +22,7 @@ public class CheckListApi {
     public ResponseEntity<CheckListResponseDto> createCheckList(
             @RequestParam("checkListDesc") String checkListDesc,
             @RequestParam(value = "checkListImage", required = false) MultipartFile checkListImage,
-            @RequestParam("active") boolean active,
-            @RequestParam("groupByName") String groupByName,
-            @RequestParam("createdBy") String createdBy) {
-
-        int createdById;
-        try {
-            createdById = Integer.parseInt(createdBy);
-        } catch (NumberFormatException e) {
-            return ResponseEntity.badRequest().body(null);
-        }
+            @RequestParam("active") boolean active) {
 
         byte[] imageBytes = null;
 
@@ -48,8 +39,6 @@ public class CheckListApi {
         checkListDto.setCheckListDesc(checkListDesc);
         checkListDto.setCheckListImage(imageBytes);
         checkListDto.setActive(active);
-        checkListDto.setGroupByName(groupByName);
-        checkListDto.setCreatedBy((long) createdById);
 
         CheckListResponseDto responseDto = checkListService.createCheckList(checkListDto);
 
