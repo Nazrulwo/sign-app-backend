@@ -16,6 +16,7 @@ import java.util.Random;
 @RequiredArgsConstructor
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
+    private final EmailService emailService;
 
     public EmployeeResponseDto createEmployee(EmployeeDto employeeDto) {
         Employee employee = EmployeeConverter.toEntity(employeeDto);
@@ -67,5 +68,31 @@ public class EmployeeService {
         } else {
             return false;
         }
+    }
+
+    public String verifyPin(String email, String enteredPin) {
+        Employee employee = employeeRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
+
+        if (employee.getEmployeePin().equals(enteredPin)) {
+            employee.setFailedPinAttempts(0);
+            employeeRepository.save(employee);
+            return "Login successful!";
+        } else {
+            employee.setFailedPinAttempts(employee.getFailedPinAttempts() + 1);
+            employeeRepository.save(employee);
+
+            if (employee.getFailedPinAttempts() == 3) {
+                sendAdminAlert(employee);
+            }
+
+            return "Wrong PIN. Attempt: " + employee.getFailedPinAttempts();
+        }
+    }
+
+    private void sendAdminAlert(Employee employee) {
+        String subject = "ALERT: Employee Entered Wrong PIN 3 Times!";
+        String body = "Employee " + employee.getEmail() + " has entered the wrong PIN 3 times.";
+        emailService.sendWrongPinAlert(employee.getEmail());
     }
 }

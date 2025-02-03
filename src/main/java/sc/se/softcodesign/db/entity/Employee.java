@@ -38,4 +38,7 @@ public class Employee {
 
     @Column(name = "employee_logout_time")
     private LocalDateTime employeeLogoutTime;
+
+    @Column(name = "failed_pin_attempts")
+    private int failedPinAttempts = 0;
 }

@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
@@ -27,6 +28,16 @@ public class EmailService {
         String body = "The following visitors have not logged out for over 8 hours:\n\n" +
                 String.join("\n", visitorDetails);
 
+        sendEmail(adminEmail, subject, body);
+    }
+
+    public void sendWrongPinAlert(String employeeEmail) {
+        String subject = "ALERT: Employee Entered Wrong PIN 3 Times!";
+        String body = "Employee with email " + employeeEmail + " has entered the wrong PIN 3 times.";
+        sendEmail(adminEmail, subject, body);
+    }
+
+    private void sendEmail(String to, String subject, String body) {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true);
