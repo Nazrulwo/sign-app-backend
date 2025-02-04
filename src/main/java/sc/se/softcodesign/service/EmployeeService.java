@@ -70,9 +70,16 @@ public class EmployeeService {
         }
     }
 
-    public String verifyPin(String email, String enteredPin) {
-        Employee employee = employeeRepository.findByEmail(email)
-                .orElseThrow(() -> new IllegalArgumentException("Employee not found"));
+    public String verifyPin(String enteredPin) {
+        Employee employee = employeeRepository.findByEmployeePin(enteredPin).orElse(null);
+
+        if (employee == null) {
+            return "Invalid PIN code. Please try again.";
+        }
+
+        if (employee.getFailedPinAttempts() == null) {
+            employee.setFailedPinAttempts(0);
+        }
 
         if (employee.getEmployeePin().equals(enteredPin)) {
             employee.setFailedPinAttempts(0);

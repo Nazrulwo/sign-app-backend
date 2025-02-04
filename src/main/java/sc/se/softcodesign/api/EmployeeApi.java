@@ -59,8 +59,8 @@ public class EmployeeApi {
     }
 
     @PostMapping("/verify-pin")
-    public ResponseEntity<String> verifyPin(@RequestParam String email, @RequestParam String pin) {
-        String response = employeeService.verifyPin(email, pin);
+    public ResponseEntity<String> verifyPin(@RequestParam String pin) {
+        String response = employeeService.verifyPin(pin);
         return ResponseEntity.ok(response);
     }
 }
