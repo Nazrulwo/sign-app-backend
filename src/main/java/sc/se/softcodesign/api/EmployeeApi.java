@@ -40,11 +40,16 @@ public class EmployeeApi {
 
     @PostMapping("/logout")
     public ResponseEntity<String> employeeLogout(@RequestParam String pinCode) {
-        boolean success = employeeService.logoutEmployee(pinCode);
-        if (success) {
-            return ResponseEntity.ok("Employee logged out successfully.");
-        } else {
-            return ResponseEntity.status(400).body("Invalid pin code.");
+        try {
+            boolean success = employeeService.logoutEmployee(pinCode);
+            if (success) {
+                return ResponseEntity.ok("Employee logged out successfully.");
+            } else {
+                return ResponseEntity.status(400).body("Invalid PIN code or employee already inactive.");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("An error occurred while logging out.");
         }
     }
 
