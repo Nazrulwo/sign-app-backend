@@ -31,9 +31,9 @@ public class EmailService {
         sendEmail(adminEmail, subject, body);
     }
 
-    public void sendWrongPinAlert(String employeeEmail) {
-        String subject = "ALERT: Employee Entered Wrong PIN 3 Times!";
-        String body = "Employee with email " + employeeEmail + " has entered the wrong PIN 3 times.";
+    public void sendFailedAttemptAlert(String message) {
+        String subject = "ALERT: Multiple Failed PIN Attempts";
+        String body = "An employee has entered the wrong PIN 3 times. \n\nDetails: " + message;
         sendEmail(adminEmail, subject, body);
     }
 
@@ -41,7 +41,7 @@ public class EmailService {
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true);
-            helper.setTo(adminEmail);
+            helper.setTo(to);
             helper.setSubject(subject);
             helper.setText(body);
 

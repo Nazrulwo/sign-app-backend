@@ -70,36 +70,12 @@ public class EmployeeService {
         }
     }
 
-    public String verifyPin(String enteredPin) {
-        Employee employee = employeeRepository.findByEmployeePin(enteredPin).orElse(null);
+    public void sendFailedAttemptAlert(String message) {
+        String adminEmail = "admin@softcode.se";
+        String subject = "ALERT: Multiple Failed PIN Attempts";
+        String body = "An employee has entered the wrong PIN 3 times. \n\nDetails: " + message;
 
-        if (employee == null) {
-            return "Invalid PIN code. Please try again.";
-        }
-
-        if (employee.getFailedPinAttempts() == null) {
-            employee.setFailedPinAttempts(0);
-        }
-
-        if (employee.getEmployeePin().equals(enteredPin)) {
-            employee.setFailedPinAttempts(0);
-            employeeRepository.save(employee);
-            return "Login successful!";
-        } else {
-            employee.setFailedPinAttempts(employee.getFailedPinAttempts() + 1);
-            employeeRepository.save(employee);
-
-            if (employee.getFailedPinAttempts() == 3) {
-                sendAdminAlert(employee);
-            }
-
-            return "Wrong PIN. Attempt: " + employee.getFailedPinAttempts();
-        }
+        emailService.sendFailedAttemptAlert("User entered wrong PIN 3 times.");
     }
 
-    private void sendAdminAlert(Employee employee) {
-        String subject = "ALERT: Employee Entered Wrong PIN 3 Times!";
-        String body = "Employee " + employee.getEmail() + " has entered the wrong PIN 3 times.";
-        emailService.sendWrongPinAlert(employee.getEmail());
-    }
 }

@@ -58,9 +58,9 @@ public class EmployeeApi {
         }
     }
 
-    @PostMapping("/verify-pin")
-    public ResponseEntity<String> verifyPin(@RequestParam String pin) {
-        String response = employeeService.verifyPin(pin);
-        return ResponseEntity.ok(response);
+    @PostMapping("/failed-attempt-alert")
+    public ResponseEntity<String> failedAttemptAlert(@RequestBody String message) {
+        employeeService.sendFailedAttemptAlert(message);
+        return ResponseEntity.ok("Admin has been notified of failed attempts.");
     }
 }
