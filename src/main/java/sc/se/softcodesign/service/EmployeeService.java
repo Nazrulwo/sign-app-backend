@@ -46,16 +46,23 @@ public class EmployeeService {
     public boolean logoutEmployee(String pinCode) {
         Employee employee = employeeRepository.findByEmployeePin(pinCode).orElse(null);
 
-        if (employee == null) {
-            return false;
-        }
-
-        if (!employee.isActive()) {
+        if (employee == null || !employee.isActive()) {
             return false;
         }
 
         employee.setEmployeeLogoutTime(LocalDateTime.now());
         employeeRepository.save(employee);
+
+        String employeeEmail = employee.getEmail();
+        if (employeeEmail != null && !employeeEmail.isEmpty()) {
+            String subject = "Logout Confirmation";
+            String body = "Dear " + employee.getFirstName() + ",\n\n"
+                    + "You have successfully logged out at " + LocalDateTime.now() + ".\n\n"
+                    + "If this wasn't you, please contact the admin immediately.\n\n"
+                    + "Best Regards,\nYour Company";
+
+            emailService.sendEmail(employeeEmail, subject, body);
+        }
 
         return true;
     }
