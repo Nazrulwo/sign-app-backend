@@ -28,6 +28,16 @@ public class EmployeeService {
 
         Employee savedEmployee = employeeRepository.save(employee);
 
+        if (employee.getEmail() != null && !employee.getEmail().isEmpty()) {
+            String subject = "Your Employee PIN Code";
+            String body = "Dear " + employee.getFirstName() + ",\n\n"
+                    + "Your employee PIN code is: " + employeePin + "\n\n"
+                    + "Please use this PIN for authentication.\n\n"
+                    + "Best Regards,\nYour Company";
+
+            emailService.sendEmail(employee.getEmail(), subject, body);
+        }
+
         return EmployeeConverter.toDto(savedEmployee);
     }
 
