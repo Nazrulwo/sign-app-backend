@@ -1,7 +1,10 @@
 package sc.se.softcodesign.db.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
@@ -33,7 +36,9 @@ public class Employee {
     @Column(name = "is_active")
     private boolean isActive;
 
+    @JsonIgnore
     @Column(name = "employee_pin", nullable = false, length = 4)
+    @ToString.Exclude
     private String employeePin;
 
     @Column(name = "employee_logout_time")

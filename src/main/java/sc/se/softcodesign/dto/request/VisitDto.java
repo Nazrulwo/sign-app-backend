@@ -30,6 +30,6 @@ public class VisitDto {
 
     @NotNull
     @Size(min = 1)
-    @JsonProperty("visitorHostEmail")
-    private String visitorHostEmail;
+    @JsonProperty("visitorHostId")
+    private Long visitorHostId;
 }

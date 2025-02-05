@@ -11,12 +11,12 @@ import sc.se.softcodesign.db.repository.EmployeeRepository;
 import sc.se.softcodesign.db.repository.VisitRepository;
 import sc.se.softcodesign.db.repository.VisitorOrganizationRepository;
 import sc.se.softcodesign.db.repository.VisitorRepository;
+import sc.se.softcodesign.dto.request.BasicEmployeeDto;
 import sc.se.softcodesign.dto.request.VisitDto;
 import sc.se.softcodesign.dto.response.VisitResponseDto;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -28,7 +28,7 @@ public class VisitService {
     private final EmployeeRepository employeeRepository;
 
     public VisitResponseDto createVisit(VisitDto visitDto) {
-        Employee employee = employeeRepository.findByEmail(visitDto.getVisitorHostEmail())
+        Employee employee = employeeRepository.findById(visitDto.getVisitorHostId())
                 .orElseThrow(() -> new IllegalArgumentException("Invalid employee email"));
 
         if (!employee.isActive()) {
@@ -110,8 +110,12 @@ public class VisitService {
         return VisitConverter.toDtoList(allVisits);
     }
 
-    public List<Employee> findEmployeesByName(String name) {
-        return employeeRepository.findTop3ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
+    public List<BasicEmployeeDto> findEmployeesByName(String name) {
+        return employeeRepository.findTop3ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name)
+                .stream()
+                .map(employee -> new BasicEmployeeDto(employee.getEmployeeId(), employee.getFirstName(), employee.getLastName()))
+                .toList()
+                ;
     }
 
 
