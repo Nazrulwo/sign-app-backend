@@ -62,10 +62,4 @@ public class EmployeeApi {
             return ResponseEntity.status(400).body("Failed to delete employee.");
         }
     }
-
-    @PostMapping("/failed-attempt-alert")
-    public ResponseEntity<String> failedAttemptAlert(@RequestBody String message) {
-        employeeService.sendFailedAttemptAlert(message);
-        return ResponseEntity.ok("Admin has been notified of failed attempts.");
-    }
 }

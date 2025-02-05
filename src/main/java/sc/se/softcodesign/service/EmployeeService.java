@@ -17,6 +17,8 @@ import java.util.Random;
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmailService emailService;
+    private static int failedCount = 0;
+    private static boolean warningEmailSent = false;
 
     public EmployeeResponseDto createEmployee(EmployeeDto employeeDto) {
         Employee employee = EmployeeConverter.toEntity(employeeDto);
@@ -47,8 +49,18 @@ public class EmployeeService {
         Employee employee = employeeRepository.findByEmployeePin(pinCode).orElse(null);
 
         if (employee == null || !employee.isActive()) {
+            failedCount++;
+
+            if (failedCount >= 3 && !warningEmailSent) {
+                warningEmailSent = true;
+                sendFailedAttemptAlert();
+            }
             return false;
         }
+
+        failedCount = 0;
+        warningEmailSent = false;
+
 
         employee.setEmployeeLogoutTime(LocalDateTime.now());
         employeeRepository.save(employee);
@@ -76,12 +88,8 @@ public class EmployeeService {
         }
     }
 
-    public void sendFailedAttemptAlert(String message) {
-        String adminEmail = "admin@softcode.se";
-        String subject = "ALERT: Multiple Failed PIN Attempts";
-        String body = "An employee has entered the wrong PIN 3 times. \n\nDetails: " + message;
-
-        emailService.sendFailedAttemptAlert("User entered wrong PIN 3 times.");
+    public void sendFailedAttemptAlert() {
+        String msg = "User entered wrong PIN %s times .".formatted(failedCount);
+        emailService.sendFailedAttemptAlert(msg);
     }
-
 }
