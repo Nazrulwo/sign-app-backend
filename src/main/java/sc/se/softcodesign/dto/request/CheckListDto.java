@@ -14,10 +14,4 @@ public class CheckListDto {
 
     @JsonProperty("active")
     private boolean active;
-
-    @JsonProperty("groupByName")
-    private String groupByName;
-
-    @JsonProperty("createdBy")
-    private Long createdBy;
 }

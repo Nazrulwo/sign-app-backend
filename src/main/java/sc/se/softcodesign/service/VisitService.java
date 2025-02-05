@@ -29,46 +29,62 @@ public class VisitService {
 
     public VisitResponseDto createVisit(VisitDto visitDto) {
         Employee employee = employeeRepository.findByEmail(visitDto.getVisitorHostEmail())
-                .orElseThrow(() -> new IllegalArgumentException("Invalid employee ID"));
+                .orElseThrow(() -> new IllegalArgumentException("Invalid employee email"));
+
+        if (!employee.isActive()) {
+            throw new IllegalStateException("The specified employee is inactive and cannot host a visit.");
+        }
 
         VisitResponseDto visitResponseDto = new VisitResponseDto();
         Visit visit = new Visit();
+        final VisitorOrganization visitorOrganization;
+        if (visitDto.getVisitorOrganizationName() != null) {
+            visitorOrganization = visitorOrganizationRepository
+                    .findByOrganizationNameContainingIgnoreCase(visitDto.getVisitorOrganizationName())
+                    .orElseGet(() -> {
+                        VisitorOrganization newOrganization = new VisitorOrganization();
+                        newOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
+                        newOrganization.setCreatedBy(0L);
+                        return visitorOrganizationRepository.save(newOrganization);
+                    });
 
-        VisitorOrganization visitorOrganization = visitorOrganizationRepository
-                .findByOrganizationNameContainingIgnoreCase(visitDto.getVisitorOrganizationName())
-                .orElseGet(() -> {
-                    VisitorOrganization newOrganization = new VisitorOrganization();
-                    newOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
-                    newOrganization.setCreatedBy(0L);
-                    return visitorOrganizationRepository.save(newOrganization);
-                });
+            visit.setVisitorOrganization(visitorOrganization);
+        } else {
+            visitorOrganization = null;
+        }
 
-        visit.setVisitorOrganization(visitorOrganization);
-
-        Visitor newVisitor = visitorRepository.findByVisitorEmail(visitDto.getVisitorEmail())
-                .orElseGet(() -> {
-                    Visitor visitor = new Visitor();
-                    visitor.setVisitorEmail(visitDto.getVisitorEmail());
-                    visitor.setVisitorPhone(visitDto.getVisitorPhoneNumber());
-                    visitor.setVisitorName(visitDto.getVisitorName());
-                    visitor.setVisitorOrganization(visitorOrganization);
-                    visitor.setCreatedBy(0L);
-                    return visitorRepository.save(visitor);
-                });
+        Visitor newVisitor = visitorRepository.findByVisitorFirstNameAndVisitorLastName(
+                visitDto.getVisitorFirstName(), visitDto.getVisitorLastName()
+        ).orElseGet(() -> createNewVisitor(visitDto, visitorOrganization));
 
         visit.setVisitor(newVisitor);
         visit.setCreatedBy(0L);
         visit.setVisitorHost(employee);
         visit.setVisitStartTime(LocalDateTime.now());
+        visit.setVisitEndTime(null);
         Visit savedVisit = visitRepository.save(visit);
 
         visitResponseDto.setId(savedVisit.getVisitId());
         visitResponseDto.setVisitorEmail(savedVisit.getVisitor().getVisitorEmail());
-        visitResponseDto.setVisitorName(savedVisit.getVisitor().getVisitorName());
-        visitResponseDto.setVisitorOrganizationName(savedVisit.getVisitorOrganization().getOrganizationName());
+        visitResponseDto.setVisitorFirstName(savedVisit.getVisitor().getVisitorFirstName());
+        visitResponseDto.setVisitorLastName(savedVisit.getVisitor().getVisitorLastName());
+        if(savedVisit.getVisitorOrganization() != null){
+            visitResponseDto.setVisitorOrganizationName(savedVisit.getVisitorOrganization().getOrganizationName());
+        }
         visitResponseDto.setVisitorHostEmail(savedVisit.getVisitorHost().getEmail());
         visitResponseDto.setVisitorPhoneNumber(savedVisit.getVisitor().getVisitorPhone());
         return visitResponseDto;
+    }
+
+    private Visitor createNewVisitor(VisitDto visitDto, VisitorOrganization visitorOrganization) {
+        Visitor visitor = new Visitor();
+        visitor.setVisitorEmail(visitDto.getVisitorEmail());
+        visitor.setVisitorPhone(visitDto.getVisitorPhoneNumber());
+        visitor.setVisitorFirstName(visitDto.getVisitorFirstName());
+        visitor.setVisitorLastName(visitDto.getVisitorLastName());
+        visitor.setVisitorOrganization(visitorOrganization);
+        visitor.setCreatedBy(0L);
+        return visitorRepository.save(visitor);
     }
 
     public List<VisitResponseDto> getAllVisits() {
@@ -93,5 +109,10 @@ public class VisitService {
         List<Visit> allVisits = visitRepository.findAll();
         return VisitConverter.toDtoList(allVisits);
     }
+
+    public List<Employee> findEmployeesByName(String name) {
+        return employeeRepository.findTop3ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name);
+    }
+
 
 }

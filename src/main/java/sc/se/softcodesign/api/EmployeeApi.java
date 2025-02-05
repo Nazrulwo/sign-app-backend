@@ -28,13 +28,38 @@ public class EmployeeApi {
         return  ResponseEntity.ok(employeeService.getAllEmployees());
     }
 
+    @PostMapping("/toggleStatus")
+    public ResponseEntity<String> toggleEmployeeStatus(@RequestParam Long employeeId) {
+        boolean updated = employeeService.toggleEmployeeStatus(employeeId);
+        if (updated) {
+            return ResponseEntity.ok("Employee status updated successfully.");
+        } else {
+            return ResponseEntity.status(400).body("Failed to update employee status.");
+        }
+    }
+
     @PostMapping("/logout")
     public ResponseEntity<String> employeeLogout(@RequestParam String pinCode) {
-        boolean success = employeeService.logoutEmployee(pinCode);
-        if (success) {
-            return ResponseEntity.ok("Employee logged out successfully.");
+        try {
+            boolean success = employeeService.logoutEmployee(pinCode);
+            if (success) {
+                return ResponseEntity.ok("Employee logged out successfully.");
+            } else {
+                return ResponseEntity.status(400).body("Invalid PIN code or employee already inactive.");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("An error occurred while logging out.");
+        }
+    }
+
+    @DeleteMapping("/delete")
+    public ResponseEntity<String> deleteEmployee(@RequestParam Long employeeId) {
+        boolean deleted = employeeService.deleteEmployee(employeeId);
+        if (deleted) {
+            return ResponseEntity.ok("Employee deleted successfully.");
         } else {
-            return ResponseEntity.status(400).body("Invalid pin code.");
+            return ResponseEntity.status(400).body("Failed to delete employee.");
         }
     }
 }

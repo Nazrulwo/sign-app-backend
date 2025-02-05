@@ -15,14 +15,14 @@ public class VisitorOrganization {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long organizationId;
 
-    @Column(name = "created_at", nullable = false)
+    @Column(name = "created_at")
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @Column(name = "created_by", nullable = false)
+    @Column(name = "created_by")
     private Long createdBy;
 
-    @Column(name = "organization_name", nullable = false)
+    @Column(name = "organization_name")
     private String organizationName;
 
     @Column(name = "organization_email")

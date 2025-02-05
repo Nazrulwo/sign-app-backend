@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import sc.se.softcodesign.db.entity.Employee;
 import sc.se.softcodesign.dto.request.VisitDto;
 import sc.se.softcodesign.dto.response.VisitResponseDto;
 import sc.se.softcodesign.service.VisitService;
@@ -43,5 +44,11 @@ public class VisitorApi {
     @GetMapping("/getallvisitors")
     public ResponseEntity<List<VisitResponseDto>> getAllVisitors() {
         return ResponseEntity.ok(visitService.getAllVisitors());
+    }
+
+    @GetMapping("/employee/search")
+    public ResponseEntity<List<Employee>> searchEmployees(@RequestParam String name) {
+        List<Employee> employees = visitService.findEmployeesByName(name);
+        return ResponseEntity.ok(employees);
     }
 }

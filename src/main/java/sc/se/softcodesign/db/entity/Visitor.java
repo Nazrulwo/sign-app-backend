@@ -24,17 +24,20 @@ public class Visitor {
     @Column(name = "created_by", nullable = false)
     private Long createdBy;
 
-    @Column(name = "visitor_name", nullable = false)
-    private String visitorName;
+    @Column(name = "visitor_first_name", nullable = false)
+    private String visitorFirstName;
+
+    @Column(name = "visitor_last_name", nullable = false)
+    private String visitorLastName;
 
     @ManyToOne(cascade = CascadeType.MERGE)
-    @JoinColumn(name = "visitor_organization_id", nullable = false)
+    @JoinColumn(name = "visitor_organization_id")
     private VisitorOrganization visitorOrganization;
 
     @Column(name = "visitor_phone", nullable = false)
     private String visitorPhone;
 
-    @Column(name = "visitor_email", nullable = false)
+    @Column(name = "visitor_email")
     private String visitorEmail;
 
     @Column(name = "active", nullable = false)

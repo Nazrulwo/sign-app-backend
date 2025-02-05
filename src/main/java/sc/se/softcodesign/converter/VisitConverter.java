@@ -13,12 +13,20 @@ public class VisitConverter {
     public static VisitResponseDto toDto(Visit visit) {
         VisitResponseDto visitResponseDto = new VisitResponseDto();
         visitResponseDto.setId(visit.getVisitId());
-        visitResponseDto.setVisitorName(visit.getVisitor().getVisitorName());
+        visitResponseDto.setVisitorFirstName(visit.getVisitor().getVisitorFirstName());
+        visitResponseDto.setVisitorLastName(visit.getVisitor().getVisitorLastName());
         visitResponseDto.setVisitorEmail(visit.getVisitor().getVisitorEmail());
         visitResponseDto.setVisitorPhoneNumber(visit.getVisitor().getVisitorPhone());
-        visitResponseDto.setVisitorOrganizationName(visit.getVisitorOrganization().getOrganizationName());
+
+        if (visit.getVisitorOrganization() != null) {
+            visitResponseDto.setVisitorOrganizationName(visit.getVisitorOrganization().getOrganizationName());
+        } else {
+            visitResponseDto.setVisitorOrganizationName("");
+        }
+
         visitResponseDto.setVisitorHostEmail(visit.getVisitorHost().getEmail());
         visitResponseDto.setVisitStartTime(visit.getVisitStartTime());
+        visitResponseDto.setVisitEndTime(visit.getVisitEndTime());
         return visitResponseDto;
     }
 

@@ -20,9 +20,6 @@ public class CheckListService {
         CheckList checkList = new CheckList();
         checkList.setCheckListDesc(checkListDto.getCheckListDesc());
         checkList.setActive(checkListDto.isActive());
-        checkList.setGroupByName(checkListDto.getGroupByName());
-        checkList.setCreatedBy(checkListDto.getCreatedBy());
-
         checkList.setCheckListImageBlob(checkListDto.getCheckListImage());
 
         CheckList savedCheckList = checkListRepository.save(checkList);
@@ -36,14 +33,20 @@ public class CheckListService {
                 .collect(Collectors.toList());
     }
 
+    public boolean deleteCheckList(Long id) {
+        if (checkListRepository.existsById(id)) {
+            checkListRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
     private CheckListResponseDto mapToResponseDto(CheckList checkList) {
         CheckListResponseDto responseDto = new CheckListResponseDto();
         responseDto.setCheckListEntryId(checkList.getCheckListEntryId());
         responseDto.setCheckListDesc(checkList.getCheckListDesc());
         responseDto.setCheckListImage(checkList.getCheckListImageBlob());
         responseDto.setActive(checkList.isActive());
-        responseDto.setGroupByName(checkList.getGroupByName());
-        responseDto.setCreatedBy(checkList.getCreatedBy());
         return responseDto;
     }
 }

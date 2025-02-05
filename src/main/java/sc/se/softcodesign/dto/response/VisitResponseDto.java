@@ -10,10 +10,12 @@ import java.time.LocalDateTime;
 @Data
 public class VisitResponseDto extends VisitDto {
     private Long id;
-    private String visitorName;
+    private String visitorFirstName;
+    private String visitorLastName;
     private String visitorEmail;
     private String visitorPhoneNumber;
     private String visitorOrganizationName;
     private String visitorHostEmail;
     private LocalDateTime visitStartTime;
+    private LocalDateTime visitEndTime;
 }

@@ -5,8 +5,11 @@ import lombok.Data;
 
 @Data
 public class EmployeeDto {
-    @JsonProperty("employeeName")
-    private String employeeName;
+    @JsonProperty("employeeFirstName")
+    private String employeeFirstName;
+
+    @JsonProperty("employeeLastName")
+    private String employeeLastName;
 
     @JsonProperty("employeeEmail")
     private String employeeEmail;
