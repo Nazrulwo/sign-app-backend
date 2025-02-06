@@ -7,14 +7,20 @@
 
     <include file="classpath:db/changelog/changes/001-initial-schema.sql"/>
     <include file="classpath:db/changelog/changes/002-add-foreign-key-constraint.sql"/>
+    <include file="classpath:db/changelog/changes/002-create-checklist.sql"/>
     <include file="classpath:db/changelog/changes/003-change-checklist-image-column-type.sql"/>
     <include file="classpath:db/changelog/changes/004-add-active-column-to-visitor.sql"/>
     <include file="classpath:db/changelog/changes/005-add-pin-code-column-to-employee.sql"/>
     <include file="classpath:db/changelog/changes/006-add-logout-time-column-to-employee.sql"/>
     <include file="classpath:db/changelog/changes/007-add-first-and-last-name-column-to-employee.sql"/>
-    <include file="classpath:db/changelog/changes/009-remove-first-and-last-name-columns-to-visitor.sql"/>
-    <include file="classpath:db/changelog/changes/010-remove-first-last-and-employee-name-columns-to-employee.sql"/>
+<!--    <include file="classpath:db/changelog/changes/009-remove-first-and-last-name-columns-to-visitor.sql"/>-->
+<!--    <include file="classpath:db/changelog/changes/010-remove-first-last-and-employee-name-columns-to-employee.sql"/>-->
     <include file="classpath:db/changelog/changes/011-alter-visitor-organizaiton-and-email-to-optional.sql"/>
     <include file="classpath:db/changelog/changes/012-alter-visit-organizaiton-to-optional.sql"/>
     <include file="classpath:db/changelog/changes/013-remove-group-and-created-to-checklists.sql"/>
+    <include file="classpath:db/changelog/changes/014-add-employee-first-name-column-to-employee.sql"/>
+    <include file="classpath:db/changelog/changes/015-add-employee-last-name-column-to-employee.sql"/>
+    <include file="classpath:db/changelog/changes/016-add-visitor-columns-to-visitor-table.sql"/>
+    <include file="classpath:db/changelog/changes/017-allow-null-first-name.sql"/>
+    <include file="classpath:db/changelog/changes/018-allow-null-visitor-name.sql"/>
 </databaseChangeLog>
