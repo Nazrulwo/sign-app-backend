@@ -65,19 +65,9 @@ public class EmployeeService {
     public boolean logoutEmployee(String pinCode) {
         Employee employee = employeeRepository.findByEmployeePin(pinCode).orElse(null);
 
-        if (employee == null || !employee.isActive()) {
-            failedCount++;
+        if (handleFailedLogoutAttempt(employee)) return false;
 
-            if (failedCount >= mailSendingFactor) {
-                mailSendingFactor = Math.min(mailSendingFactor * 3, 3000);
-                sendFailedAttemptAlert();
-            }
-            return false;
-        }
-
-        failedCount = 0;
-        mailSendingFactor = this.initialFailedAttemptAlert;
-
+        resetFailedAttemptCount();
 
 
         employee.setEmployeeLogoutTime(LocalDateTime.now());
@@ -87,8 +77,25 @@ public class EmployeeService {
         if (employeeEmail != null && !employeeEmail.isEmpty()) {
             emailService.sendEmployeeSuccessfulLogut(employeeEmail, employee.getFirstName());
         }
-
         return true;
+    }
+
+    private void resetFailedAttemptCount() {
+        failedCount = 0;
+        mailSendingFactor = this.initialFailedAttemptAlert;
+    }
+
+    private boolean handleFailedLogoutAttempt(Employee employee) {
+        if (employee == null || !employee.isActive()) {
+            failedCount++;
+
+            if (failedCount >= mailSendingFactor) {
+                mailSendingFactor = Math.min(mailSendingFactor * 3, 3000);
+                sendFailedAttemptAlert();
+            }
+            return true;
+        }
+        return false;
     }
 
     public boolean deleteEmployee(Long employeeId) {
@@ -100,7 +107,7 @@ public class EmployeeService {
         }
     }
 
-    public void sendFailedAttemptAlert() {
+    private void sendFailedAttemptAlert() {
         String msg = "User entered wrong PIN %s times .".formatted(failedCount);
         emailService.sendFailedAttemptAlert(msg);
     }
