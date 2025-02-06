@@ -12,7 +12,7 @@ public class VisitorOrganizationService {
 
     public VisitorOrganization getOrCreateVisitorOrganization(String organizationName, Long createdBy) {
         return visitorOrganizationRepository
-                .findByOrganizationNameContainingIgnoreCase(organizationName)
+                .findByOrganizationNameIgnoreCase(organizationName)
                 .orElseGet(() -> {
                     VisitorOrganization visitorOrganization = new VisitorOrganization();
                     visitorOrganization.setOrganizationName(organizationName);
