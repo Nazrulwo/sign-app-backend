@@ -9,6 +9,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -37,6 +38,24 @@ public class EmailService {
                 String.join("\n", visitorDetails);
 
         sendEmail(adminEmail, subject, body);
+    }
+
+    public void sendEmployeePin(String to, String firstName, String employeePin) {
+        String subject = "Your Employee PIN Code";
+        String body = "Dear " + firstName + ",\n\n"
+                + "Your employee PIN code is: " + employeePin + "\n\n"
+                + "Please use this PIN for authentication.\n\n"
+                + "Best Regards,\nYour Company";
+        sendEmail(to, subject, body);
+    }
+
+    public void sendEmployeeSuccessfulLogut(String to, String firstName) {
+        String subject = "Logout Confirmation";
+        String body = "Dear " + firstName + ",\n\n"
+                + "You have successfully logged out at " + LocalDateTime.now() + ".\n\n"
+                + "If this wasn't you, please contact the admin immediately.\n\n"
+                + "Best Regards,\nYour Company";
+        sendEmail(to, subject, body);
     }
 
     public void sendFailedAttemptAlert(String message) {

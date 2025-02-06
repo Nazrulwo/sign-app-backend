@@ -1,8 +1,8 @@
 package sc.se.softcodesign.service;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import sc.se.softcodesign.converter.EmployeeConverter;
 import sc.se.softcodesign.db.entity.Employee;
 import sc.se.softcodesign.db.repository.EmployeeRepository;
@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Random;
 
 @Service
+@Transactional
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmailService emailService;
@@ -41,13 +42,7 @@ public class EmployeeService {
         Employee savedEmployee = employeeRepository.save(employee);
 
         if (employee.getEmail() != null && !employee.getEmail().isEmpty()) {
-            String subject = "Your Employee PIN Code";
-            String body = "Dear " + employee.getFirstName() + ",\n\n"
-                    + "Your employee PIN code is: " + employeePin + "\n\n"
-                    + "Please use this PIN for authentication.\n\n"
-                    + "Best Regards,\nYour Company";
-
-            emailService.sendEmail(employee.getEmail(), subject, body);
+            emailService.sendEmployeePin(employee.getEmail(), employee.getFirstName(), employeePin);
         }
 
         return EmployeeConverter.toDto(savedEmployee);
@@ -90,13 +85,7 @@ public class EmployeeService {
 
         String employeeEmail = employee.getEmail();
         if (employeeEmail != null && !employeeEmail.isEmpty()) {
-            String subject = "Logout Confirmation";
-            String body = "Dear " + employee.getFirstName() + ",\n\n"
-                    + "You have successfully logged out at " + LocalDateTime.now() + ".\n\n"
-                    + "If this wasn't you, please contact the admin immediately.\n\n"
-                    + "Best Regards,\nYour Company";
-
-            emailService.sendEmail(employeeEmail, subject, body);
+            emailService.sendEmployeeSuccessfulLogut(employeeEmail, employee.getFirstName());
         }
 
         return true;
