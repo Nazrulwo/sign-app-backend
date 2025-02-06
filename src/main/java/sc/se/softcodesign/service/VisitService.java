@@ -40,7 +40,7 @@ public class VisitService {
         final VisitorOrganization visitorOrganization;
         if (visitDto.getVisitorOrganizationName() != null) {
             visitorOrganization = visitorOrganizationRepository
-                    .findByOrganizationNameContainingIgnoreCase(visitDto.getVisitorOrganizationName())
+                    .findByOrganizationNameIgnoreCase(visitDto.getVisitorOrganizationName())
                     .orElseGet(() -> {
                         VisitorOrganization newOrganization = new VisitorOrganization();
                         newOrganization.setOrganizationName(visitDto.getVisitorOrganizationName());
