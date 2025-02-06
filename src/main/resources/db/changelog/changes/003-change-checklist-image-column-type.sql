@@ -1,9 +1,9 @@
 -- liquibase formatted sql
 --changeset Nazrul:003-change-checklist-image-column-type
 
-alter table softcode_sign_schema.checklists
+alter table checklists
 drop column check_list_image;
 
-alter table softcode_sign_schema.checklists
+alter table checklists
 add column check_list_image_blob bytea;
 
