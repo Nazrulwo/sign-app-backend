@@ -1,4 +1,5 @@
---changeset Rikard Hassel:001-initial-schema.sql
+-- liquibase formatted sql
+--changeset Nazrul:001-initial-schema
 
 
 CREATE TABLE IF NOT EXISTS employee

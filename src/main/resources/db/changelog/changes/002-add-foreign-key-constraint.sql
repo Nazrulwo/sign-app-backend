@@ -1,3 +1,6 @@
+-- liquibase formatted sql
+--changeset Nazrul:002-add-foreign-key-constraint
+
 -- Add foreign key constraints for visitor table
 ALTER TABLE visitor
     ADD CONSTRAINT fk_visitor_organization
