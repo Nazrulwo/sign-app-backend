@@ -1,6 +1,7 @@
 package sc.se.softcodesign.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import sc.se.softcodesign.converter.EmployeeConverter;
 import sc.se.softcodesign.db.entity.Employee;
@@ -13,12 +14,23 @@ import java.util.List;
 import java.util.Random;
 
 @Service
-@RequiredArgsConstructor
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmailService emailService;
-    private static int failedCount = 0;
-    private static boolean warningEmailSent = false;
+    private final int initialFailedAttemptAlert;
+
+    private static int failedCount = 0; // TODO: Temporary solution, should be stored in DB
+    private static int mailSendingFactor = 3;
+
+    public EmployeeService(EmployeeRepository employeeRepository,
+                           EmailService emailService,
+                           @Value("${app.failed-logout-attempt-alert}") int initialFailedAttemptAlert) {
+        this.employeeRepository = employeeRepository;
+        this.emailService = emailService;
+        this.initialFailedAttemptAlert = initialFailedAttemptAlert;
+        mailSendingFactor = initialFailedAttemptAlert;
+    }
+
 
     public EmployeeResponseDto createEmployee(EmployeeDto employeeDto) {
         Employee employee = EmployeeConverter.toEntity(employeeDto);
@@ -61,15 +73,16 @@ public class EmployeeService {
         if (employee == null || !employee.isActive()) {
             failedCount++;
 
-            if (failedCount >= 3 && !warningEmailSent) {
-                warningEmailSent = true;
+            if (failedCount >= mailSendingFactor) {
+                mailSendingFactor = Math.min(mailSendingFactor * 3, 3000);
                 sendFailedAttemptAlert();
             }
             return false;
         }
 
         failedCount = 0;
-        warningEmailSent = false;
+        mailSendingFactor = this.initialFailedAttemptAlert;
+
 
 
         employee.setEmployeeLogoutTime(LocalDateTime.now());

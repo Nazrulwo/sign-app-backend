@@ -33,7 +33,7 @@ public class EmailService {
 
     public void sendFailedAttemptAlert(String message) {
         String subject = "ALERT: Multiple Failed PIN Attempts";
-        String body = "An employee has entered the wrong PIN 3 times. \n\nDetails: " + message;
+        String body = "An employee has entered the wrong PIN 3 times or more. \n\nDetails: " + message;
         sendEmail(adminEmail, subject, body);
     }
 
