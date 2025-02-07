@@ -3,15 +3,19 @@ package sc.se.softcodesign.db.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
+
 import java.time.LocalDateTime;
 
 
 @Entity
 @Data
 @Table(name = "employee", schema = "softcode_sign_schema")
+@SQLDelete(sql = "UPDATE employee SET deleted_at = NOW() WHERE employee_id=?")
+@Where(clause = "deleted_at IS NULL")
 public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -17,6 +17,7 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Random;
 
+// TODO: Cleanup deleted employees after 6 months
 @Service
 @Transactional
 public class EmployeeService {
