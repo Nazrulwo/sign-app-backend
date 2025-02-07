@@ -4,8 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import sc.se.softcodesign.db.entity.Employee;
-import sc.se.softcodesign.dto.request.BasicEmployeeDto;
+import sc.se.softcodesign.dto.response.BasicEmployeeDto;
 import sc.se.softcodesign.dto.request.VisitDto;
 import sc.se.softcodesign.dto.response.VisitResponseDto;
 import sc.se.softcodesign.service.VisitService;
