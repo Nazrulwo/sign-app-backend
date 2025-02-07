@@ -11,7 +11,7 @@ import sc.se.softcodesign.db.repository.EmployeeRepository;
 import sc.se.softcodesign.db.repository.VisitRepository;
 import sc.se.softcodesign.db.repository.VisitorOrganizationRepository;
 import sc.se.softcodesign.db.repository.VisitorRepository;
-import sc.se.softcodesign.dto.request.BasicEmployeeDto;
+import sc.se.softcodesign.dto.response.BasicEmployeeDto;
 import sc.se.softcodesign.dto.request.VisitDto;
 import sc.se.softcodesign.dto.response.VisitResponseDto;
 
