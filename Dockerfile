@@ -11,6 +11,8 @@ RUN mvn dependency:go-offline -B
 # Copy the source code
 COPY src ./src
 
+ENV SPRING_PROFILES_ACTIVE=prod
+
 # Package the application; skip tests for faster builds (remove -DskipTests if you want to run tests)
 RUN mvn clean package
 
@@ -24,8 +26,8 @@ FROM eclipse-temurin:21-jre-alpine
 # Set working directory in the runtime container
 WORKDIR /app
 
-RUN adduser -D tca
-USER tca
+RUN adduser -D backend
+USER backend
 
 # Copy the executable JAR file from the builder stage
 # Adjust the wildcard if your JAR file name is different
@@ -34,6 +36,7 @@ COPY --from=builder /workspace/app.jar .
 # Expose port 8080 so that it can be mapped by Docker Compose
 EXPOSE 8080
 
-ENV JAVA_OPTS=""
+ENV SPRING_PROFILES_ACTIVE=prod
+ENV JAVA_OPTS="-Xmx256m -Xms128m"
 # Define the command to run the Spring Boot application
 CMD java -Djava.security.egd=file:/dev/./urandom $JAVA_OPTS -jar /app/app.jar
