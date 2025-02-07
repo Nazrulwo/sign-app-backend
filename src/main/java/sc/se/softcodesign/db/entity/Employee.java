@@ -37,7 +37,7 @@ public class Employee {
     private boolean isActive;
 
     @JsonIgnore
-    @Column(name = "employee_pin", nullable = false, length = 4)
+    @Column(name = "employee_pin", nullable = false)
     @ToString.Exclude
     private String employeePin;
 

@@ -23,4 +23,5 @@
     <include file="classpath:db/changelog/changes/016-add-visitor-columns-to-visitor-table.sql"/>
     <include file="classpath:db/changelog/changes/017-allow-null-first-name.sql"/>
     <include file="classpath:db/changelog/changes/018-allow-null-visitor-name.sql"/>
+    <include file="classpath:db/changelog/changes/019-alter-employee-pin-varchar.sql"/>
 </databaseChangeLog>

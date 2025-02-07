@@ -9,7 +9,11 @@ import sc.se.softcodesign.db.repository.EmployeeRepository;
 import sc.se.softcodesign.dto.request.EmployeeDto;
 import sc.se.softcodesign.dto.response.EmployeeResponseDto;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.time.LocalDateTime;
+import java.util.Base64;
 import java.util.List;
 import java.util.Random;
 
@@ -19,6 +23,7 @@ public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmailService emailService;
     private final int initialFailedAttemptAlert;
+    private final String hashSalt = "softcodesign-qwEhJaNmC723";
 
     private static int failedCount = 0; // TODO: Temporary solution, should be stored in DB
     private static int mailSendingFactor = 3;
@@ -37,7 +42,7 @@ public class EmployeeService {
         Employee employee = EmployeeConverter.toEntity(employeeDto);
 
         String employeePin = String.format("%04d", new Random().nextInt(10000));
-        employee.setEmployeePin(employeePin);
+        employee.setEmployeePin(hashPin(employeePin));
 
         Employee savedEmployee = employeeRepository.save(employee);
 
@@ -46,6 +51,20 @@ public class EmployeeService {
         }
 
         return EmployeeConverter.toDto(savedEmployee);
+    }
+
+
+    private String hashPin(String pin) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            // Combine the raw pin with the pepper
+            byte[] hashBytes = digest.digest((pin + hashSalt).getBytes(StandardCharsets.UTF_8));
+            // Encode as Base64 (or hex if you prefer)
+            return Base64.getEncoder().encodeToString(hashBytes);
+        } catch (NoSuchAlgorithmException e) {
+            // This should never happen for SHA-256
+            throw new IllegalStateException("SHA-256 not available", e);
+        }
     }
 
     public List<EmployeeResponseDto> getAllEmployees() {
@@ -63,7 +82,7 @@ public class EmployeeService {
     }
 
     public boolean logoutEmployee(String pinCode) {
-        Employee employee = employeeRepository.findByEmployeePin(pinCode).orElse(null);
+        Employee employee = employeeRepository.findByEmployeePin(hashPin(pinCode)).orElse(null);
 
         if (handleFailedLogoutAttempt(employee)) return false;
 
