@@ -62,4 +62,14 @@ public class EmployeeApi {
             return ResponseEntity.status(400).body("Failed to delete employee.");
         }
     }
+
+    @PostMapping("/resetPin")
+    public ResponseEntity<String> resetEmployeePin(@RequestParam Long employeeId) {
+        boolean reset = employeeService.resetEmployeePin(employeeId);
+        if (reset) {
+            return ResponseEntity.ok("Employee PIN reset successfully.");
+        } else {
+            return ResponseEntity.status(400).body("Failed to reset PIN.");
+        }
+    }
 }

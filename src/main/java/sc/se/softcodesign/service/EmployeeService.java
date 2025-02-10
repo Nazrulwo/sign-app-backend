@@ -131,4 +131,20 @@ public class EmployeeService {
         String msg = "User entered wrong PIN %s times .".formatted(failedCount);
         emailService.sendFailedAttemptAlert(msg);
     }
+
+    public boolean resetEmployeePin(Long employeeId) {
+        Employee employee = employeeRepository.findById(employeeId)
+                .orElseThrow(() -> new IllegalArgumentException("Employee not found with ID: " + employeeId));
+
+        String newPin = String.format("%04d", new Random().nextInt(10000));
+        employee.setEmployeePin(hashPin(newPin));
+
+        employeeRepository.save(employee);
+
+        if (employee.getEmail() != null && !employee.getEmail().isEmpty()) {
+            emailService.sendEmployeePin(employee.getEmail(), employee.getFirstName(), newPin);
+        }
+
+        return true;
+    }
 }
