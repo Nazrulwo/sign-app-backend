@@ -39,9 +39,9 @@ public class EmployeeApi {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<String> employeeLogout(@RequestParam String pinCode) {
+    public ResponseEntity<String> employeeLogout(@RequestBody EmployeeDto employeeDto) {
         try {
-            boolean success = employeeService.logoutEmployee(pinCode);
+            boolean success = employeeService.logoutEmployee(employeeDto.getPinCode());
             if (success) {
                 return ResponseEntity.ok("Employee logged out successfully.");
             } else {
@@ -60,6 +60,16 @@ public class EmployeeApi {
             return ResponseEntity.ok("Employee deleted successfully.");
         } else {
             return ResponseEntity.status(400).body("Failed to delete employee.");
+        }
+    }
+
+    @PostMapping("/resetPin")
+    public ResponseEntity<String> resetEmployeePin(@RequestParam Long employeeId) {
+        boolean reset = employeeService.resetEmployeePin(employeeId);
+        if (reset) {
+            return ResponseEntity.ok("Employee PIN reset successfully.");
+        } else {
+            return ResponseEntity.status(400).body("Failed to reset PIN.");
         }
     }
 }
