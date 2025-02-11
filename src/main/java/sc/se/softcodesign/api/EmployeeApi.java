@@ -39,9 +39,9 @@ public class EmployeeApi {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<String> employeeLogout(@RequestParam String pinCode) {
+    public ResponseEntity<String> employeeLogout(@RequestBody EmployeeDto employeeDto) {
         try {
-            boolean success = employeeService.logoutEmployee(pinCode);
+            boolean success = employeeService.logoutEmployee(employeeDto.getPinCode());
             if (success) {
                 return ResponseEntity.ok("Employee logged out successfully.");
             } else {
