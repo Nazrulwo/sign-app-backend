@@ -1,13 +1,30 @@
 version: '3'
 services:
+  softcode-sign-db:
+    image: postgres:17-alpine
+    container_name: softcode-sign-db
+    env_file: .env
+    environment:
+      POSTGRES_DB: ${DB_NAME:-softcode_sign}
+      POSTGRES_USER: ${DB_USERNAME:-test}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-test}
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - softcode-sign-data:/var/lib/postgresql/data
+    networks:
+      - softcode-sign-network
+    restart: always
+
   softcode-sign-backend:
     build: .
     env_file: .env
     container_name: softcode-sign-backend
+    depends_on:
+      - softcode-sign-db
     expose:
       - "8080"
     networks:
-      - app-network
+      - softcode-sign-network
     restart: always
 
   softcode-sign-frontend:
@@ -16,10 +33,14 @@ services:
     ports:
       - "80:80"
     networks:
-      - app-network
+      - softcode-sign-network
     depends_on:
       - softcode-sign-backend
     restart: always
+
 networks:
-  app-network:
+  softcode-sign-network:
     driver: bridge
+
+volumes:
+  softcode-sign-data:
