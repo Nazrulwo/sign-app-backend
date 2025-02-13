@@ -1,0 +1,25 @@
+version: '3'
+services:
+  softcode-sign-backend:
+    build: .
+    env_file: .env
+    container_name: softcode-sign-backend
+    expose:
+      - "8080"
+    networks:
+      - app-network
+    restart: always
+
+  softcode-sign-frontend:
+    build: ../softcode-sign-frontend
+    container_name: softcode-sign-frontend
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+    depends_on:
+      - softcode-sign-backend
+    restart: always
+networks:
+  app-network:
+    driver: bridge
