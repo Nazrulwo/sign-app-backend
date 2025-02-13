@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import sc.se.softcodesign.dto.request.EmployeeDto;
+import sc.se.softcodesign.dto.request.LogoutRequest;
 import sc.se.softcodesign.dto.response.EmployeeResponseDto;
 import sc.se.softcodesign.service.EmployeeService;
 
@@ -39,9 +40,9 @@ public class EmployeeApi {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<String> employeeLogout(@RequestBody EmployeeDto employeeDto) {
+    public ResponseEntity<String> employeeLogout(@RequestBody LogoutRequest logoutRequest) {
         try {
-            boolean success = employeeService.logoutEmployee(employeeDto.getPinCode());
+            boolean success = employeeService.logoutEmployee(logoutRequest.pinCode());
             if (success) {
                 return ResponseEntity.ok("Employee logged out successfully.");
             } else {

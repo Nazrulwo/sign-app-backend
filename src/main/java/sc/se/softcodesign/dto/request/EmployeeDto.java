@@ -17,6 +17,4 @@ public class EmployeeDto {
     @JsonProperty("isActive")
     private boolean isActive;
 
-    @JsonProperty("pinCode")
-    private String pinCode;
 }
