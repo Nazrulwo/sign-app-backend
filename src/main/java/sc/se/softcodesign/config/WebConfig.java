@@ -10,7 +10,8 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
-                .allowedOrigins("http://localhost:3000", "http://localhost")
+                .allowedOrigins(
+                        "http://localhost:3000", "http://localhost", "https://office.softcode.se")
                 .allowedHeaders("*")
                 .exposedHeaders("*")
                 .allowCredentials(true);
