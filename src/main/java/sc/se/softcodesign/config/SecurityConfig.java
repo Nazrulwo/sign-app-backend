@@ -52,8 +52,7 @@ public class SecurityConfig {
                                                 "/swagger-resources/**",
                                                 "/configuration/**",
                                                 "/v3/api-docs/**",
-                                                "/actuator/health/**",
-                                                "/checklist/**")
+                                                "/actuator/health/**")
                                         .permitAll()
                                         .anyRequest()
                                         .authenticated())
