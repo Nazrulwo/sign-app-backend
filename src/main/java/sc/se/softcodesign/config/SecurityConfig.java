@@ -53,9 +53,7 @@ public class SecurityConfig {
                                                 "/configuration/**",
                                                 "/v3/api-docs/**",
                                                 "/actuator/health/**",
-                                                "/checklist/**",
-                                                "/visitor/**",
-                                                "/employee/**")
+                                                "/checklist/**")
                                         .permitAll()
                                         .anyRequest()
                                         .authenticated())
