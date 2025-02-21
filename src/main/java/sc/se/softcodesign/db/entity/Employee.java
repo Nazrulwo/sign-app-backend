@@ -2,11 +2,10 @@ package sc.se.softcodesign.db.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.ToString;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.SQLDelete;
-import org.hibernate.annotations.Where;
+import org.hibernate.annotations.*;
 
 import java.time.LocalDateTime;
 
@@ -15,7 +14,8 @@ import java.time.LocalDateTime;
 @Data
 @Table(name = "employee", schema = "softcode_sign_schema")
 @SQLDelete(sql = "UPDATE employee SET deleted_at = NOW() WHERE employee_id=?")
-@Where(clause = "deleted_at IS NULL")
+@FilterDef(name = "deletedFilter") // Define the filter
+@Filter(name = "deletedFilter", condition = "deleted_at IS NULL") // Apply filter condition
 public class Employee {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -47,4 +47,7 @@ public class Employee {
 
     @Column(name = "employee_logout_time")
     private LocalDateTime employeeLogoutTime;
+
+    @Column(name = "deleted_at")
+    private LocalDateTime deletedAt;
 }

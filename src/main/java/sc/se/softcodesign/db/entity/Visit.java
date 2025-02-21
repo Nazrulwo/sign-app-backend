@@ -1,6 +1,8 @@
 package sc.se.softcodesign.db.entity;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
@@ -36,6 +38,8 @@ public class Visit {
 
     @ManyToOne(cascade = CascadeType.MERGE)
     @JoinColumn(name = "visitor_host", nullable = false)
+    @EqualsAndHashCode.Exclude
+    @ToString.Exclude
     private Employee visitorHost;
 
     @Column(name = "visitor_ended_by")

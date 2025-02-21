@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sc.se.softcodesign.converter.EmployeeConverter;
+import sc.se.softcodesign.db.annotations.EnableDeletedFilter;
 import sc.se.softcodesign.db.entity.Employee;
 import sc.se.softcodesign.db.repository.EmployeeRepository;
 import sc.se.softcodesign.dto.request.EmployeeDto;
@@ -20,6 +21,7 @@ import java.util.Random;
 // TODO: Cleanup deleted employees after 6 months
 @Service
 @Transactional
+@EnableDeletedFilter
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmailService emailService;
