@@ -14,7 +14,6 @@ public class EmployeeConverter {
 
     public static EmployeeResponseDto toDto(Employee employee) {
         EmployeeResponseDto responseDto = modelMapper.map(employee, EmployeeResponseDto.class);
-        responseDto.setEmployeePin(employee.getEmployeePin());
         responseDto.setCreatedAt(employee.getCreatedAt());
         responseDto.setEmployeeLogoutTime(employee.getEmployeeLogoutTime());
         return responseDto;

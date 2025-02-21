@@ -10,7 +10,6 @@ import java.time.LocalDateTime;
 @Data
 public class EmployeeResponseDto extends EmployeeDto {
     private Long employeeId;
-    private String employeePin;
     private LocalDateTime createdAt;
     private LocalDateTime employeeLogoutTime;
 }
