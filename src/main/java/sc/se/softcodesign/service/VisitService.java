@@ -17,6 +17,7 @@ import sc.se.softcodesign.dto.response.VisitResponseDto;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import sc.se.softcodesign.service.EmailService;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +27,7 @@ public class VisitService {
     private final VisitRepository visitRepository;
     private final VisitorRepository visitorRepository;
     private final EmployeeRepository employeeRepository;
+    private final EmailService emailService;
 
     public VisitResponseDto createVisit(VisitDto visitDto) {
         Employee employee = employeeRepository.findById(visitDto.getVisitorHostId())
@@ -63,6 +65,12 @@ public class VisitService {
         visit.setVisitStartTime(LocalDateTime.now());
         visit.setVisitEndTime(null);
         Visit savedVisit = visitRepository.save(visit);
+
+        emailService.sendVisitorRegistrationNotification(
+                savedVisit.getVisitorHost().getEmail(),
+                savedVisit.getVisitor().getVisitorFirstName(),
+                savedVisit.getVisitor().getVisitorLastName()
+        );
 
         visitResponseDto.setId(savedVisit.getVisitId());
         visitResponseDto.setVisitorEmail(savedVisit.getVisitor().getVisitorEmail());

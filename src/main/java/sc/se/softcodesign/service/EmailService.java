@@ -64,6 +64,17 @@ public class EmailService {
         sendEmail(adminEmail, subject, body);
     }
 
+    public void sendVisitorRegistrationNotification(String hostEmail, String visitorFirstName, String visitorLastName) {
+        String subject = "New Visitor Registration";
+        String body = "Dear Host,\n\n"
+                + "A new visitor has registered:\n"
+                + "Name: " + visitorFirstName + " " + visitorLastName + "\n\n"
+                + "Please prepare to welcome your visitor.\n\n"
+                + "Best Regards,\nSoftcode";
+
+        sendEmail(hostEmail, subject, body);
+    }
+
     private void sendEmail(String to, String subject, String body) {
         // Do not allow sending emails to outside organization until confirmed
         // and the endpoints are properly secured
