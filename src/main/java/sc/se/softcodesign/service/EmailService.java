@@ -9,6 +9,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
+import java.time.format.DateTimeFormatter;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -45,16 +46,18 @@ public class EmailService {
         String body = "Dear " + firstName + ",\n\n"
                 + "Your employee PIN code is: " + employeePin + "\n\n"
                 + "Please use this PIN for authentication.\n\n"
-                + "Best Regards,\nYour Company";
+                + "Best Regards,\nSoftcode Sign";
         sendEmail(to, subject, body);
     }
 
     public void sendEmployeeSuccessfulLogut(String to, String firstName) {
         String subject = "Logout Confirmation";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String formattedDateTime = LocalDateTime.now().format(formatter);
         String body = "Dear " + firstName + ",\n\n"
-                + "You have successfully logged out at " + LocalDateTime.now() + ".\n\n"
+                + "You have successfully logged out at " + formattedDateTime + ".\n\n"
                 + "If this wasn't you, please contact the admin immediately.\n\n"
-                + "Best Regards,\nYour Company";
+                + "Best Regards,\nSoftcode Sign";
         sendEmail(to, subject, body);
     }
 
@@ -70,7 +73,7 @@ public class EmailService {
                 + "A new visitor has registered:\n"
                 + "Name: " + visitorFirstName + " " + visitorLastName + "\n\n"
                 + "Please prepare to welcome your visitor.\n\n"
-                + "Best Regards,\nSoftcode";
+                + "Best Regards,\nSoftcode Sign";
 
         sendEmail(hostEmail, subject, body);
     }
