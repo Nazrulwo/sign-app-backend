@@ -2,6 +2,7 @@ package sc.se.softcodesign.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import sc.se.softcodesign.converter.VisitConverter;
 import sc.se.softcodesign.db.annotations.EnableDeletedFilter;
 import sc.se.softcodesign.db.entity.Employee;
@@ -18,10 +19,10 @@ import sc.se.softcodesign.dto.response.VisitResponseDto;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import sc.se.softcodesign.service.EmailService;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class VisitService {
 
     private final VisitorOrganizationRepository visitorOrganizationRepository;
@@ -119,7 +120,7 @@ public class VisitService {
         return VisitConverter.toDtoList(allVisits);
     }
 
-    @EnableDeletedFilter
+    @EnableDeletedFilter(Employee.class)
     public List<BasicEmployeeDto> findEmployeesByName(String name) {
         return employeeRepository.findTop3ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name)
                 .stream()

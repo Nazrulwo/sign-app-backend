@@ -1,5 +1,6 @@
 package sc.se.softcodesign.service;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,6 +14,7 @@ import sc.se.softcodesign.dto.response.EmployeeResponseDto;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Base64;
 import java.util.List;
@@ -21,12 +23,14 @@ import java.util.Random;
 // TODO: Cleanup deleted employees after 6 months
 @Service
 @Transactional
-@EnableDeletedFilter
+@EnableDeletedFilter(Employee.class)
+@Slf4j
 public class EmployeeService {
     private final EmployeeRepository employeeRepository;
     private final EmailService emailService;
     private final int initialFailedAttemptAlert;
     private final String hashSalt = "softcodesign-qwEhJaNmC723";
+    private final Random random;
 
     private static int failedCount = 0; // TODO: Temporary solution, should be stored in DB
     private static int mailSendingFactor = 3;
@@ -38,6 +42,14 @@ public class EmployeeService {
         this.emailService = emailService;
         this.initialFailedAttemptAlert = initialFailedAttemptAlert;
         mailSendingFactor = initialFailedAttemptAlert;
+        Random random;
+        try {
+            random = SecureRandom.getInstanceStrong();
+        } catch (Exception e) {
+            log.warn("SecureRandom not available, using Random instead", e);
+            random = new Random();
+        }
+        this.random = random;
     }
 
 
@@ -138,7 +150,7 @@ public class EmployeeService {
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new IllegalArgumentException("Employee not found with ID: " + employeeId));
 
-        String newPin = String.format("%04d", new Random().nextInt(10000));
+        String newPin = String.format("%04d", random.nextInt(10000));
         employee.setEmployeePin(hashPin(newPin));
 
         employeeRepository.save(employee);
