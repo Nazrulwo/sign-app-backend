@@ -45,8 +45,7 @@ public class EmailService {
         String subject = "Your Employee PIN Code";
         String body = "Dear " + firstName + ",\n\n"
                 + "Your employee PIN code is: " + employeePin + "\n\n"
-                + "Please use this PIN for authentication.\n\n"
-                + "Best Regards,\nSoftcode Sign";
+                + "Please use this PIN for authentication.";
         sendEmail(to, subject, body);
     }
 
@@ -56,8 +55,7 @@ public class EmailService {
         String formattedDateTime = LocalDateTime.now().format(formatter);
         String body = "Dear " + firstName + ",\n\n"
                 + "You have successfully logged out at " + formattedDateTime + ".\n\n"
-                + "If this wasn't you, please contact the admin immediately.\n\n"
-                + "Best Regards,\nSoftcode Sign";
+                + "If this wasn't you, please contact the admin immediately.";
         sendEmail(to, subject, body);
     }
 
@@ -72,15 +70,12 @@ public class EmailService {
         String body = "Dear Host,\n\n"
                 + "A new visitor has registered:\n"
                 + "Name: " + visitorFirstName + " " + visitorLastName + "\n\n"
-                + "Please prepare to welcome your visitor.\n\n"
-                + "Best Regards,\nSoftcode Sign";
+                + "Please prepare to welcome your visitor.";
 
         sendEmail(hostEmail, subject, body);
     }
 
     private void sendEmail(String to, String subject, String body) {
-        // Do not allow sending emails to outside organization until confirmed
-        // and the endpoints are properly secured
         if(!to.endsWith(organizationDomain)) {
             throw new IllegalArgumentException("Email can't be sent to external domains: " + to + " is not part of " + organizationDomain);
         }
