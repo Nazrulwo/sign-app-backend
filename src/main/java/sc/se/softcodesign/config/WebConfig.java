@@ -11,7 +11,14 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addMapping("/**")
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
                 .allowedOrigins(
-                        "http://localhost:3000", "http://localhost", "https://office.softcode.se")
+                        "http://localhost:3000",
+                        "http://localhost:8081/",
+                        "http://localhost:8082/",
+                        "http://localhost",
+                        "http://172.16.6.15:8080",
+                        "http://172.16.6.32:8080",
+                        "https://office.softcode.se"
+                )
                 .allowedHeaders("*")
                 .exposedHeaders("*")
                 .allowCredentials(true);

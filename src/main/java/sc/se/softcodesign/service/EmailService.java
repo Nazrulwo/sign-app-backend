@@ -9,6 +9,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
+import java.time.format.DateTimeFormatter;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -44,17 +45,17 @@ public class EmailService {
         String subject = "Your Employee PIN Code";
         String body = "Dear " + firstName + ",\n\n"
                 + "Your employee PIN code is: " + employeePin + "\n\n"
-                + "Please use this PIN for authentication.\n\n"
-                + "Best Regards,\nYour Company";
+                + "Please use this PIN for authentication.";
         sendEmail(to, subject, body);
     }
 
     public void sendEmployeeSuccessfulLogut(String to, String firstName) {
         String subject = "Logout Confirmation";
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String formattedDateTime = LocalDateTime.now().format(formatter);
         String body = "Dear " + firstName + ",\n\n"
-                + "You have successfully logged out at " + LocalDateTime.now() + ".\n\n"
-                + "If this wasn't you, please contact the admin immediately.\n\n"
-                + "Best Regards,\nYour Company";
+                + "You have successfully logged out at " + formattedDateTime + ".\n\n"
+                + "If this wasn't you, please contact the admin immediately.";
         sendEmail(to, subject, body);
     }
 
@@ -64,9 +65,17 @@ public class EmailService {
         sendEmail(adminEmail, subject, body);
     }
 
+    public void sendVisitorRegistrationNotification(String hostEmail, String visitorFirstName, String visitorLastName) {
+        String subject = "New Visitor Registration";
+        String body = "Dear Host,\n\n"
+                + "A new visitor has registered:\n"
+                + "Name: " + visitorFirstName + " " + visitorLastName + "\n\n"
+                + "Please prepare to welcome your visitor.";
+
+        sendEmail(hostEmail, subject, body);
+    }
+
     private void sendEmail(String to, String subject, String body) {
-        // Do not allow sending emails to outside organization until confirmed
-        // and the endpoints are properly secured
         if(!to.endsWith(organizationDomain)) {
             throw new IllegalArgumentException("Email can't be sent to external domains: " + to + " is not part of " + organizationDomain);
         }
