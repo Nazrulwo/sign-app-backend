@@ -3,6 +3,7 @@ package sc.se.softcodesign.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import sc.se.softcodesign.converter.VisitConverter;
+import sc.se.softcodesign.db.annotations.EnableDeletedFilter;
 import sc.se.softcodesign.db.entity.Employee;
 import sc.se.softcodesign.db.entity.Visit;
 import sc.se.softcodesign.db.entity.Visitor;
@@ -118,6 +119,7 @@ public class VisitService {
         return VisitConverter.toDtoList(allVisits);
     }
 
+    @EnableDeletedFilter
     public List<BasicEmployeeDto> findEmployeesByName(String name) {
         return employeeRepository.findTop3ByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(name, name)
                 .stream()
