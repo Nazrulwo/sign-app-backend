@@ -104,7 +104,9 @@ public class JsonWebTokenUtil {
             return new UserFromToken(
                     decodedJWT.getClaim("oid").asString(),
                     decodedJWT.getClaim("name").asString(),
-                    decodedJWT.getClaim("unique_name").asString());
+                    decodedJWT.getClaim("unique_name").asString(),
+                    decodedJWT.getClaim("roles") != null?
+                            decodedJWT.getClaim("roles").asList(String.class) : List.of());
 
         } catch (Exception e) {
             log.debug("AAD token validation exception:");

@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.GrantedAuthority;
@@ -17,17 +18,21 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Slf4j
 public class JsonWebTokenAuthFilter extends OncePerRequestFilter {
 
-    private JsonWebTokenUtil jsonWebTokenUtil;
+    private final JsonWebTokenUtil jsonWebTokenUtil;
+    private final HmacAuthUtil hmacAuthUtil;
 
-    public JsonWebTokenAuthFilter(String audienceAd, String azureValidationUrl)
-            throws MalformedURLException {
-
+    public JsonWebTokenAuthFilter(String audienceAd, String azureValidationUrl, HmacAuthUtil hmacAuthUtil) throws MalformedURLException {
         this.jsonWebTokenUtil = new JsonWebTokenUtil(audienceAd, azureValidationUrl);
+        this.hmacAuthUtil = hmacAuthUtil;
     }
 
     @Override
@@ -38,7 +43,7 @@ public class JsonWebTokenAuthFilter extends OncePerRequestFilter {
         String authHeader = request.getHeader("Authorization");
 
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            chain.doFilter(request, response);
+            hmacAuthUtil.doFilterInternal(request, response, chain);
             return;
         }
 
@@ -49,11 +54,16 @@ public class JsonWebTokenAuthFilter extends OncePerRequestFilter {
             if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserFromToken userDetails = jsonWebTokenUtil.authenticate(token);
 
-                GrantedAuthority authority = new SimpleGrantedAuthority("AD_USER");
+                if(!userDetails.roles().contains(Roles.ADMIN)) {
+                    log.error("User is not an admin");
+                    throw new BadCredentialsException("User is not an admin");
+                }
+
+                List<GrantedAuthority> authorities = getGrantedAuthorities(userDetails);
 
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
-                                userDetails, null, Collections.singletonList(authority));
+                                userDetails, null, authorities);
 
                 authentication.setDetails(
                         new WebAuthenticationDetailsSource().buildDetails(request));
@@ -61,8 +71,18 @@ public class JsonWebTokenAuthFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         } catch (Exception e) {
-            log.debug("could not authenticate");
+            log.error("could not authenticate");
         }
         chain.doFilter(request, response);
     }
+
+    private static List<GrantedAuthority> getGrantedAuthorities(UserFromToken userDetails) {
+        // Convert roles to Spring Security GrantedAuthorities with ROLE_ prefix
+        List<GrantedAuthority> authorities = userDetails.roles().stream()
+                .map(role -> new SimpleGrantedAuthority(role.toUpperCase()))
+                .collect(Collectors.toCollection(ArrayList::new));
+        authorities.add(new SimpleGrantedAuthority(Roles.GUEST)); // Add GUEST role to all JWT authenticated users
+        return Collections.unmodifiableList(authorities);
+    }
+
 }
