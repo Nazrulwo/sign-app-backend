@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import lombok.extern.slf4j.Slf4j;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
@@ -19,7 +20,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -29,10 +29,12 @@ public class JsonWebTokenAuthFilter extends OncePerRequestFilter {
 
     private final JsonWebTokenUtil jsonWebTokenUtil;
     private final HmacAuthUtil hmacAuthUtil;
+    private final String springProfilesActive;
 
-    public JsonWebTokenAuthFilter(String audienceAd, String azureValidationUrl, HmacAuthUtil hmacAuthUtil) throws MalformedURLException {
+    public JsonWebTokenAuthFilter(String audienceAd, String azureValidationUrl, HmacAuthUtil hmacAuthUtil, String springProfilesActive) throws MalformedURLException {
         this.jsonWebTokenUtil = new JsonWebTokenUtil(audienceAd, azureValidationUrl);
         this.hmacAuthUtil = hmacAuthUtil;
+        this.springProfilesActive = springProfilesActive;
     }
 
     @Override
@@ -54,7 +56,9 @@ public class JsonWebTokenAuthFilter extends OncePerRequestFilter {
             if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserFromToken userDetails = jsonWebTokenUtil.authenticate(token);
 
-                if(!userDetails.roles().contains(Roles.ADMIN)) {
+                if((springProfilesActive != null
+                        && StringUtils.lowerCase(springProfilesActive).contains("prod"))
+                        && !userDetails.roles().contains(Roles.ADMIN)) {
                     log.error("User is not an admin");
                     throw new BadCredentialsException("User is not an admin");
                 }

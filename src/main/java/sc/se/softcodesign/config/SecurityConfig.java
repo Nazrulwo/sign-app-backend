@@ -37,6 +37,9 @@ public class SecurityConfig {
     @Value("${hmac.token.expiry:180}")
     private int tokenExpirySeconds;
 
+    @Value("${spring.profiles.active}")
+    private String springProfilesActive;
+
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration authenticationConfiguration) throws Exception {
@@ -45,7 +48,7 @@ public class SecurityConfig {
 
     @Bean
     public JsonWebTokenAuthFilter jsonWebTokenAuthFilter() throws MalformedURLException {
-        return new JsonWebTokenAuthFilter(audienceAd, azureValidationUrl, hmacAuthUtil());
+        return new JsonWebTokenAuthFilter(audienceAd, azureValidationUrl, hmacAuthUtil(), springProfilesActive);
     }
 
     @Bean
