@@ -10,7 +10,7 @@ public interface VisitRepository extends JpaRepository<Visit, Long> {
 
 
     List<Visit> findAllByVisitEndTimeIsNull();
-    @Query("SELECT v FROM Visit v WHERE v.visitEndTime IS NULL AND v.visitStartTime <= :eightHoursAgo")
-    List<Visit> findOverdueVisitors(LocalDateTime eightHoursAgo);
+    @Query("SELECT v FROM Visit v WHERE v.visitEndTime IS NULL AND v.visitStartTime <= :hoursAgo")
+    List<Visit> findOverdueVisitors(LocalDateTime hoursAgo);
 
 }
