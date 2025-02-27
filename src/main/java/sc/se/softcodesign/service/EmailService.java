@@ -29,13 +29,13 @@ public class EmailService {
     @Value("${app.organization.domain}")
     private String organizationDomain;
 
-    public void sendVisitorAlert(List<String> visitorDetails) {
+    public void sendVisitorAlert(List<String> visitorDetails, int overdueHours) {
         if (visitorDetails.isEmpty()) {
             return;
         }
 
-        String subject = "ALERT: Visitors still active for over 8 hours!";
-        String body = "The following visitors have not logged out for over 8 hours:\n\n" +
+        String subject = "ALERT: Visitors still active for over " + overdueHours + " hours!";
+        String body = "The following visitors have not logged out for over " + overdueHours + " hours:\n\n" +
                 String.join("\n", visitorDetails);
 
         sendEmail(adminEmail, subject, body);
