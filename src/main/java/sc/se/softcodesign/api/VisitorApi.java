@@ -33,7 +33,7 @@ public class VisitorApi {
     }
 
     @PatchMapping("/logout")
-    public ResponseEntity<Map<String, Object>> logoutVisitorById(@NotNull @RequestBody VisitorLogoutRequest visitorLogoutRequest) {
+    public ResponseEntity<Map<String, Object>> logoutVisitorById(@RequestBody VisitorLogoutRequest visitorLogoutRequest) {
         visitService.logoutVisitorById(visitorLogoutRequest.visitorId());
 
         Map<String, Object> response = new HashMap<>();
