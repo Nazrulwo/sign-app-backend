@@ -1,9 +1,11 @@
 package sc.se.softcodesign.api;
 
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import sc.se.softcodesign.dto.request.VisitorLogoutRequest;
 import sc.se.softcodesign.dto.response.BasicEmployeeDto;
 import sc.se.softcodesign.dto.request.VisitDto;
 import sc.se.softcodesign.dto.response.VisitResponseDto;
@@ -31,12 +33,11 @@ public class VisitorApi {
     }
 
     @PatchMapping("/logout")
-    public ResponseEntity<Map<String, Object>> logoutVisitorById(@RequestParam Long visitorId) {
-        visitService.logoutVisitorById(visitorId);
+    public ResponseEntity<Map<String, Object>> logoutVisitorById(@NotNull @RequestBody VisitorLogoutRequest visitorLogoutRequest) {
+        visitService.logoutVisitorById(visitorLogoutRequest.visitorId());
 
         Map<String, Object> response = new HashMap<>();
         response.put("message", "Logout successful.");
-        response.put("visitorId", visitorId);
 
         return ResponseEntity.ok(response);
     }
